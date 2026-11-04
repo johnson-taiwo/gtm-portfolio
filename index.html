@@ -303,6 +303,20 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .card:hover,.card:focus-within{transform:none}
 }
+
+/* CAPABILITIES */
+.cap{background:var(--tint);border-top:1px solid var(--line)}
+.c-rows{border-top:1.5px solid var(--navy)}
+.c-row{display:grid;grid-template-columns:3fr 9fr;gap:4vw;padding:clamp(26px,4vh,40px) 0;border-bottom:1px solid var(--line-2)}
+.c-row .b-n{margin:0}
+.c-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 3vw}
+.c-items h3{font-size:clamp(19px,1.6vw,23px);font-weight:750;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.c-items p{font-size:15px;line-height:1.45;color:var(--navy-mute)}
+.c-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.c-tools li{font:600 13px/1 var(--font);padding:8px 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--white)}
+.c-thread{margin-top:clamp(30px,5vh,48px);font-weight:750;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.15;max-width:30ch}
+.c-thread em{font-style:normal;color:var(--accent)}
+@media(max-width:900px){.c-row{grid-template-columns:1fr;gap:18px}.c-items{grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
@@ -611,6 +625,34 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
         </article>
       </li>
     </ol>
+  </div>
+</section>
+
+<!-- 5b. CAPABILITIES -->
+<section class="cap sec gl" id="capabilities" aria-labelledby="cap-h">
+  <div class="wrap">
+    <div class="b-head">
+      <div>
+        <p class="spec mute">Capabilities · Generate · Build · Run</p>
+        <h2 class="big" id="cap-h">What I bring to a revenue team.</h2>
+      </div>
+      <p class="sub">From the first conversation with a buyer to the system that books the next thousand. Every line here has work behind it.</p>
+    </div>
+    <ol class="c-rows">
+      <li class="c-row rv">
+        <p class="b-n"><span class="b-i">01</span>Generate</p>
+        <div class="c-items"><div><h3>GTM strategy, end to end</h3><p>Buyers, offer, motions and playbooks. I own GTM for a clinical AI startup, working with the founder.</p></div><div><h3>Selling and closing</h3><p>Discovery, executive meetings, account growth. 36% of company revenue as a BDR lead.</p></div><div><h3>ICP, TAM and market mapping</h3><p>Turning a market into a ranked list of accounts, from public data where it exists.</p></div><div><h3>Signal-based targeting</h3><p>Reaching buyers when they need you: new permits, storms, court filings, event attendees.</p></div><ul class="c-tools" aria-label="Generate tools"><li>Clay</li><li>AI Ark</li><li>Prospeo</li><li>People Data Labs</li><li>QuickEnrich</li><li>HeyReach</li></ul></div>
+      </li>
+      <li class="c-row rv">
+        <p class="b-n"><span class="b-i">02</span>Build</p>
+        <div class="c-items"><div><h3>Outbound programs at scale</h3><p>Engineering and running outbound for 10+ B2B client programs at once.</p></div><div><h3>Data and enrichment pipelines</h3><p>Enrichment waterfalls built cheap: one client list of 6,248 leads at zero credits.</p></div><div><h3>AI agents and automation</h3><p>An AI outbound calling system, n8n workflows and Claude Code agents that do the repeat work.</p></div><div><h3>Internal tools and landing pages</h3><p>CLI tools, build kits, and the pages buyers land on after the email.</p></div><ul class="c-tools" aria-label="Build tools"><li>Claude Code</li><li>n8n</li><li>Python</li><li>Playwright</li><li>Vapi</li><li>Twilio</li><li>Supabase</li><li>Anthropic API</li><li>Next.js</li></ul></div>
+      </li>
+      <li class="c-row rv">
+        <p class="b-n"><span class="b-i">03</span>Run</p>
+        <div class="c-items"><div><h3>CRM, scoring and routing</h3><p>Lead scoring, MQL triggers, round-robin and nurture, even on a $0 HubSpot budget.</p></div><div><h3>Deliverability and sending</h3><p>Lists split by mail provider and verified before every load.</p></div><div><h3>Data quality and QA gates</h3><p>Nothing ships until it passes. A pre-send gate built from 30 logged mistakes.</p></div><div><h3>Spend control and reporting</h3><p>Credit caps before every run and per-client cost reports for leadership.</p></div><ul class="c-tools" aria-label="Run tools"><li>HubSpot</li><li>Instantly</li><li>MillionVerifier</li><li>BounceBan</li><li>Google Sheets API</li></ul></div>
+      </li>
+    </ol>
+    <p class="c-thread rv">The thread through all of it: <em>I learn a field fast, then turn it into a system.</em></p>
   </div>
 </section>
 
