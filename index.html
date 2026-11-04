@@ -144,6 +144,22 @@ nav.dark .cta{background:var(--white);color:var(--navy)}
 .f-note::before{content:"";width:28px;height:1.5px;background:var(--white)}
 .js:not(.rm) .f-note{opacity:0;transform:translateX(-12px)}
 .js:not(.rm) .f-note.on{opacity:1;transform:none}
+.f-growth{position:absolute;left:0;bottom:4%;width:31%;color:var(--white);pointer-events:none}
+.f-growth .spec{color:var(--on-navy);font-size:11px;margin-bottom:6px}
+.g-x{font-weight:800;font-size:clamp(48px,5.4vw,84px);letter-spacing:-.05em;line-height:.95;margin-bottom:14px;transform-origin:left bottom;transition:opacity .45s,transform .6s var(--ease)}
+.g-x small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--on-navy);margin-top:6px}
+.g-bars{--bh:clamp(90px,19vh,190px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;height:calc(var(--bh) + 44px);border-bottom:1px solid var(--line-dark)}
+.g-bars li{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;--g:1}
+.g-bars i{display:block;height:calc(var(--v) * var(--g) * var(--bh));background:color-mix(in srgb,var(--white) 38%,transparent);border-radius:3px 3px 0 0}
+.g-bars li:last-child i{background:var(--white)}
+.g-num{font-weight:800;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:6px;transition:opacity .3s}
+.g-mo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:7px}
+.g-mo span{font:600 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy)}
+.js:not(.rm) .f-growth{opacity:0;transition:opacity .5s}
+.js:not(.rm) .f-growth.on{opacity:1}
+.js:not(.rm) .g-bars li{--g:0}
+.js:not(.rm) .g-x{opacity:0;transform:scale(.7)}
+.js:not(.rm) .g-x.on{opacity:1;transform:none}
 .f-static{display:none}
 html:not(.js) .f-viz canvas{display:none}
 html:not(.js) .f-static{display:block;position:absolute;inset:0;width:100%;height:100%}
@@ -160,6 +176,14 @@ html:not(.js) .f-static{display:block;position:absolute;inset:0;width:100%;heigh
   .stages{margin-bottom:8px}
   .f-copy .fine{font-size:11.5px}
   .f-note{display:none}
+  .f-growth{width:30%;bottom:3%}
+  .f-growth .spec{display:none}
+  .g-x{font-size:30px;margin-bottom:6px}
+  .g-x small{display:none}
+  .g-bars{--bh:min(9vh,70px);gap:5px;height:calc(var(--bh) + 22px)}
+  .g-num{font-size:11px;margin-bottom:3px}
+  .g-mo{gap:5px;margin-top:4px}
+  .g-mo span{font-size:8.5px;letter-spacing:.06em}
 }
 
 /* ---------- 3. generate · build · run (calm strip) ---------- */
@@ -372,6 +396,12 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
       </div>
       <div class="f-viz">
         <canvas id="fcv" aria-hidden="true"></canvas>
+        <div class="f-growth" id="fgrow" role="img" aria-label="Interested leads a month grew 2.7 times: August 92, September 170, October 245">
+          <p class="spec">Interested leads a month</p>
+          <p class="g-x">2.7×<small>growth in three months</small></p>
+          <ol class="g-bars"><li style="--v:.3755"><span class="g-num" data-to="92">92</span><i></i></li><li style="--v:.6939"><span class="g-num" data-to="170">170</span><i></i></li><li style="--v:1"><span class="g-num" data-to="245">245</span><i></i></li></ol>
+          <p class="g-mo"><span>Aug</span><span>Sep</span><span>Oct</span></p>
+        </div>
         <svg class="f-static" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"><path d="M28 40 H672 L462 290 V500 L392 660 H308 L238 500 V290 Z" style="fill:color-mix(in srgb,var(--white) 8%,transparent);stroke:color-mix(in srgb,var(--white) 30%,transparent)"/></svg>
       </div>
     </div>
@@ -638,7 +668,7 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
   <div class="wrap">
     <div class="b-head">
       <div>
-        <p class="spec mute">Capabilities · Generate · Build · Run</p>
+        <p class="spec mute">Capabilities · Generate · Build · Run · Create</p>
         <h2 class="big" id="cap-h">What I bring to a revenue team.</h2>
       </div>
       <p class="sub">From the first conversation with a buyer to the system that books the next thousand. The skills, the judgment behind them, and the tools I use for each.</p>
@@ -655,6 +685,10 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
       <li class="c-row rv">
         <p class="b-n"><span class="b-i">03</span>Run</p>
         <div class="c-items"><p class="spec c-lab">Hard skills</p><div><h3>CRM, scoring and routing</h3><p>Lead scoring, MQL triggers, round-robin and nurture, even on a $0 HubSpot budget.</p><p class="c-with"><span>Tools:</span> HubSpot · n8n</p></div><div><h3>Deliverability and verification</h3><p>Every list verified before it loads, split by mail provider, and bounces watched after.</p><p class="c-with"><span>Tools:</span> Instantly · MillionVerifier · BounceBan</p></div><div><h3>Data quality and QA gates</h3><p>Nothing ships until it passes. A pre-send gate built from 30 logged mistakes.</p><p class="c-with"><span>Tools:</span> Python · Claude Code</p></div><div><h3>Spend control and reporting</h3><p>Credit caps before every run and per-client cost reports for leadership.</p><p class="c-with"><span>Tools:</span> Clay</p></div><div class="c-soft"><p class="spec c-lab">Soft skills</p><div><b>Seeing what looks clean but isn't</b><p>A "clean" list once hid 5,169 placeholder rows. Now I check.</p></div><div><b>Turning mistakes into rules</b><p>Every mistake gets written down and becomes a check.</p></div><div><b>Plain reporting</b><p>Numbers leadership can act on, with the source next to them.</p></div></div></div>
+      </li>
+      <li class="c-row rv">
+        <p class="b-n"><span class="b-i">04</span>Create</p>
+        <div class="c-items"><p class="spec c-lab">Hard skills</p><div><h3>Brand and visual design direction</h3><p>Design directions with their own palette, type and signature, for websites, social posts and campaigns.</p></div><div><h3>Presentation design</h3><p>Decks and reports that read clearly: one message per slide, the numbers easy to check.</p></div><div><h3>Photography and editing</h3><p>Event photography every week, from the shoot to edited, watermarked delivery, with my own presets.</p><p class="c-with"><span>Tools:</span> Sony · Lightroom presets</p></div><div><h3>Content and personal brand</h3><p>Writing up what I learn each week on LinkedIn, building in public.</p></div><div class="c-soft"><p class="spec c-lab">Soft skills</p><div><b>Honest feedback</b><p>Direct, kind and specific, whether for a teammate or a friend's career.</p></div><div><b>Showing up every week</b><p>Photos and design for my church community, every Sunday.</p></div><div><b>Curiosity</b><p>Always learning: Clay x Unlock GTME scholarship, Pavilion, and a 459-note GTM knowledge base.</p></div></div></div>
       </li>
     </ol>
     <p class="c-thread rv">The thread through all of it: <em>I learn a field fast, then turn it into a system.</em></p>
@@ -775,6 +809,7 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
   /* ---------- the funnel: the one scroll scene ---------- */
   const funnel = document.getElementById('funnel'), cv = document.getElementById('fcv'), ctx = cv.getContext('2d');
   const stages = [...funnel.querySelectorAll('.st')], nums = stages.map(s => s.querySelector('.num')), note = document.getElementById('fnote');
+  const grow = document.getElementById('fgrow'), gx = grow.querySelector('.g-x'), bars = [...grow.querySelectorAll('.g-bars li')], gnum = bars.map(b => b.querySelector('.g-num'));
   let W = 0, H = 0, running = false, last = 0, visible = false;
   const G1 = .40, G2 = .70, KEEP1 = .13, KEEP2 = .045;
   const profile = [[0, .47], [G1, .17], [G2, .065], [1, .045]];   // half-width as a share of canvas width
@@ -843,6 +878,10 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
     const f = [ease(clamp(p / .24, 0, 1)), ease(clamp((p - .26) / .2, 0, 1)), ease(clamp((p - .5) / .18, 0, 1))];
     nums.forEach((n, i) => { n.textContent = fmt(f[i] * +n.dataset.to); stages[i].classList.toggle('on', f[i] > 0 || i === 0); stages[i].style.setProperty('--m', f[i]); });
     if (note) note.classList.toggle('on', p > .74);
+    const gb = [ease(clamp((p - .30) / .1, 0, 1)), ease(clamp((p - .38) / .1, 0, 1)), ease(clamp((p - .46) / .1, 0, 1))];
+    grow.classList.toggle('on', p > .27);
+    bars.forEach((b, i) => { b.style.setProperty('--g', gb[i]); gnum[i].textContent = fmt(gb[i] * +gnum[i].dataset.to); gnum[i].style.opacity = gb[i] > 0 ? 1 : 0; });
+    gx.classList.toggle('on', p > .56);
   }
 
   function frame() {
