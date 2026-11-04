@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Concept Sampler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity}
+body{margin:0;font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#000;color:#fff;overflow-x:hidden}
+section{position:relative;min-height:100vh;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center;padding:90px 6vw}
+section:not(.in) *{animation-play-state:paused!important}
+
+/* labels on every concept */
+.tag{position:absolute;top:24px;left:28px;z-index:20;font:600 12px "Inter Tight";letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.note{position:absolute;left:28px;right:28px;bottom:22px;z-index:20;font:500 13px/1.45 "Inter Tight";max-width:760px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.45);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.note b{font-weight:700}
+.light .tag,.light .note{background:rgba(255,255,255,.72);color:#111;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+
+/* side index */
+#index{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:9px}
+#index a{display:block;width:9px;height:9px;border-radius:50%;background:rgba(128,128,128,.55);position:relative;transition:transform .2s,background .2s}
+#index a.on{background:#fff;transform:scale(1.5);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+#index a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px "Inter Tight";background:rgba(0,0,0,.75);color:#fff;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+#index a:hover span{opacity:1}
+@media(max-width:700px){#index{display:none}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv.d1{transition-delay:.12s}.in .rv.d2{transition-delay:.24s}.in .rv.d3{transition-delay:.36s}.in .rv.d4{transition-delay:.48s}
+
+/* ===== 0 INTRO ===== */
+#intro{background:radial-gradient(60% 60% at 50% 40%,#1b1446,#000 70%);text-align:center}
+#intro h1{font-weight:750;font-size:clamp(48px,8vw,120px);letter-spacing:-.05em;line-height:.95;margin:0}
+#intro p{color:#b9b5d8;font-size:20px;margin:22px auto 0;max-width:620px}
+#intro .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:34px;max-width:900px}
+#intro .chips span{font-size:13px;padding:7px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#ddd}
+
+/* ===== 1 CINEMATIC KEYNOTE (batch 3) ===== */
+#keynote{background:#031329;text-align:center}
+#keynote::before{content:"";position:absolute;width:1100px;height:1100px;left:50%;top:55%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(253,110,136,.22),rgba(7,45,89,.55) 38%,transparent 66%)}
+#keynote h2{position:relative;font-weight:700;font-size:clamp(64px,12vw,180px);line-height:.92;letter-spacing:-.055em;margin:0;color:#DBF2FC}
+#keynote h2 i{font-style:normal;color:#FD6E88}
+#keynote p{position:relative;color:#9FC6DD;font-size:24px;margin:18px 0 0;font-weight:500}
+#keynote svg{position:absolute;left:0;right:0;bottom:16%;width:100%;height:140px}
+#keynote .beat{fill:none;stroke:#FD6E88;stroke-width:3;stroke-linecap:round;stroke-dasharray:180 2400;stroke-dashoffset:180;filter:drop-shadow(0 0 8px rgba(253,110,136,.8));animation:k-travel 3.4s cubic-bezier(.5,0,.3,1) infinite}
+#keynote .base{fill:none;stroke:rgba(219,242,252,.12);stroke-width:2}
+@keyframes k-travel{to{stroke-dashoffset:-2400}}
+
+/* ===== 2 FLUTED GLASS + ORB (batch 3) ===== */
+#fluted{background:linear-gradient(120deg,#F3FBFF,#DBF2FC 60%,#cfe8f6);color:#072D59;grid-template-columns:1fr 1fr;gap:4vw}
+@media(max-width:900px){#fluted{grid-template-columns:1fr}}
+#fluted h2{margin:0;font-size:clamp(52px,7vw,104px);line-height:.98;letter-spacing:-.04em}
+#fluted h2 .thin{font-weight:200;display:block}
+#fluted h2 .ital{font-weight:700;font-style:italic;display:block}
+#fluted p{color:#3d5f82;max-width:420px;margin:18px 0 26px}
+#fluted .btn{display:inline-block;background:#FD6E88;color:#fff;font-weight:600;padding:12px 20px;border-radius:10px;font-size:15px}
+.fl-vis{position:relative;width:100%;height:68vh;border-radius:28px;overflow:hidden}
+.fl-strip{position:absolute;top:0;bottom:0;overflow:hidden}
+.fl-scene{position:absolute;top:0;height:100%}
+.fl-orb{position:absolute;width:62%;aspect-ratio:1;left:30%;top:16%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffffff 0%,#DBF2FC 18%,#FD6E88 42%,#3c4f9a 66%,#072D59 86%);
+  box-shadow:0 40px 90px -20px rgba(7,45,89,.55);animation:fl-spin 14s linear infinite}
+.fl-band{position:absolute;inset:0;background:linear-gradient(90deg,transparent 18%,rgba(253,110,136,.55) 30%,transparent 40%,rgba(7,45,89,.6) 55%,transparent 64%,rgba(219,242,252,.9) 80%,transparent 92%);animation:fl-slide 9s ease-in-out infinite alternate}
+@keyframes fl-spin{to{transform:rotate(360deg)}}
+@keyframes fl-slide{to{transform:translateX(-12%)}}
+.fl-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(7,45,89,.18))}
+
+/* ===== 3 COLOUR-DRENCHED + ACCENT AS LIGHT (batch 2) ===== */
+#drench{background:#6331FB;color:#fff;place-items:end start}
+.dr-photo{position:absolute;inset:0;filter:url(#duotone-mint);transform:scale(1.15);animation:dr-drift 18s ease-in-out infinite alternate}
+.dr-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:contrast(1.35) brightness(1.1)}
+@keyframes dr-drift{to{transform:scale(1.22) translateX(-4%)}}
+.dr-flute{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,0) 1px 9px,rgba(0,0,0,.05) 9px 10px,rgba(255,255,255,0) 10px 16px);mix-blend-mode:overlay}
+.dr-tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(99,49,251,.75),rgba(99,49,251,.15) 60%,rgba(99,49,251,.35))}
+.dr-copy{position:relative;z-index:3;max-width:640px;margin-bottom:12vh}
+.dr-copy h2{font-weight:500;font-size:clamp(46px,6.4vw,92px);line-height:1;letter-spacing:-.035em;margin:0}
+.dr-copy p{color:rgba(255,255,255,.85);max-width:430px}
+.dr-copy .btn{display:inline-block;margin-top:8px;padding:10px 18px;border-radius:999px;background:#fff;color:#2a1580;font-weight:600;font-size:14px}
+.dr-cards{position:absolute;right:7vw;top:18vh;z-index:3;display:grid;gap:12px;width:min(330px,34vw)}
+.dr-card{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px}
+.dr-card b{display:block;font-size:20px;font-weight:600;margin-top:4px}
+@media(max-width:800px){.dr-cards{display:none}}
+
+/* ===== 4 BENTO (batch 3, light) ===== */
+#bento{background:#EEF6FB;color:#072D59}
+.bt-grid{width:min(1100px,100%);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+@media(max-width:800px){.bt-grid{grid-template-columns:repeat(2,1fr)}}
+.bt{background:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(7,45,89,.06)}
+.bt small{font-weight:600;color:#5c7a99;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.bt.big{grid-column:span 2;grid-row:span 2;background:#072D59;color:#DBF2FC}
+.bt.big h3{font-size:44px;letter-spacing:-.04em;line-height:1;margin:14px 0 0}
+.bt.big h3 i{font-style:normal;color:#FD6E88}
+.bt.wide{grid-column:span 2}
+.bt .num{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.ring{width:96px;height:96px;margin-top:8px}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#DBF2FC}.ring .fg{stroke:#FD6E88;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.in .ring .fg{stroke-dashoffset:66}
+.spark{width:100%;height:80px;margin-top:10px}
+.spark path{fill:none;stroke:#072D59;stroke-width:3;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 2s ease .4s}
+.in .spark path{stroke-dashoffset:0}
+.toggle{width:64px;height:36px;border-radius:999px;background:#DBF2FC;position:relative;margin-top:14px;animation:bt-tg 2.4s ease-in-out infinite}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);animation:bt-knob 2.4s ease-in-out infinite}
+@keyframes bt-tg{0%,40%{background:#DBF2FC}50%,90%{background:#FD6E88}}
+@keyframes bt-knob{0%,40%{transform:none}50%,90%{transform:translateX(28px)}}
+.avatars{display:flex;margin-top:16px}.avatars span{width:38px;height:38px;border-radius:50%;border:3px solid #fff;margin-left:-10px;background:linear-gradient(135deg,#9FC6DD,#072D59)}
+.avatars span:nth-child(2){background:linear-gradient(135deg,#FD6E88,#c94a68)}.avatars span:nth-child(3){background:linear-gradient(135deg,#DBF2FC,#5E93CB)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600}.live i{width:10px;height:10px;border-radius:50%;background:#FD6E88;animation:bt-ping 1.4s infinite}
+@keyframes bt-ping{0%{box-shadow:0 0 0 0 rgba(253,110,136,.6)}100%{box-shadow:0 0 0 12px rgba(253,110,136,0)}}
+
+/* ===== 5 SWISS (white, black, mandarin) ===== */
+#swiss{background:#fff;color:#0b0b0b;place-items:stretch}
+.sw-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);padding:0 6vw;pointer-events:none}
+.sw-grid span{border-left:1px solid rgba(0,0,0,.07)}
+.sw-wrap{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-content:center;row-gap:20px}
+.sw-meta{grid-column:1/4;font:600 12px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;align-self:start}
+.sw-h{grid-column:1/11;font-weight:800;font-size:clamp(70px,14vw,220px);line-height:.85;letter-spacing:-.06em;margin:0;transform:translateX(-40px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.in .sw-h{transform:none;opacity:1}
+.sw-block{grid-column:9/13;height:22vh;background:#FD550A;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.7,0,.2,1) .3s}
+.in .sw-block{transform:none}
+.sw-cols{grid-column:1/9;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px;line-height:1.5}
+.sw-cols b{display:block;font-size:13px;margin-bottom:6px}
+
+/* ===== 6 EDITORIAL (cream, navy, crimson) ===== */
+#editorial{background:#F7F2E9;color:#0f2340;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:center}
+@media(max-width:900px){#editorial{grid-template-columns:1fr}}
+.ed-kick{font:600 12px "Inter Tight";letter-spacing:.16em;text-transform:uppercase;color:#a0384f}
+#editorial h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 22px}
+#editorial h2 em{font-style:italic;font-weight:400;color:#a0384f}
+.ed-cols{columns:2;column-gap:32px;font-family:Fraunces,serif;font-size:16px;line-height:1.65;color:#33465f}
+.ed-cols p{margin:0 0 12px}
+.ed-cols p:first-child::first-letter{float:left;font-size:64px;line-height:.8;padding:6px 8px 0 0;color:#0f2340;font-weight:600}
+.ed-quote{font-family:Fraunces,serif;font-style:italic;font-size:26px;line-height:1.3;border-left:3px solid #FD6E88;padding-left:18px;margin:22px 0 0}
+.ed-photo{height:72vh;border-radius:4px;overflow:hidden;position:relative}
+.ed-photo img{width:100%;height:120%;object-fit:cover;position:absolute;top:-10%;will-change:transform}
+.ed-cap{font:500 12px "Inter Tight";color:#6b7a8c;margin-top:8px}
+
+/* ===== 7 NEO-BRUTALISM (batch 1) ===== */
+#brutal{background:#E0F354;color:#0b0b0b;font-family:"Space Grotesk",sans-serif}
+.br-wrap{width:min(1100px,100%);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+@media(max-width:900px){.br-wrap{grid-template-columns:1fr}}
+#brutal h2{font-size:clamp(54px,7.5vw,112px);line-height:.92;letter-spacing:-.03em;margin:0;font-weight:700}
+#brutal h2 span{background:#FD550A;padding:0 10px;border:3px solid #000;display:inline-block;transform:rotate(-2deg)}
+.br-btn{display:inline-block;margin-top:28px;padding:16px 26px;border:3px solid #000;background:#015D47;color:#fff;font-weight:700;font-size:18px;box-shadow:6px 6px 0 #000;transition:transform .08s,box-shadow .08s;cursor:pointer}
+.br-btn:active{transform:translate(6px,6px);box-shadow:0 0 0 #000}
+.br-card{border:3px solid #000;background:#fff;box-shadow:10px 10px 0 #000;padding:22px;position:relative}
+.br-card h4{margin:0 0 8px;font-size:24px}
+.br-card .bar{height:22px;border:3px solid #000;background:#fff;margin-top:12px;position:relative}
+.br-card .bar i{position:absolute;inset:0 auto 0 0;background:#FD550A;width:0;transition:width 1.4s cubic-bezier(.7,0,.2,1) .3s}
+.in .br-card .bar i{width:72%}
+.br-sticker{position:absolute;top:-26px;right:-18px;width:92px;height:92px;border-radius:50%;background:#015D47;color:#E0F354;border:3px solid #000;display:grid;place-items:center;font-weight:700;transform:rotate(12deg);animation:br-wob 2.2s ease-in-out infinite}
+@keyframes br-wob{50%{transform:rotate(-8deg) scale(1.06)}}
+.br-marquee{position:absolute;left:0;right:0;top:86px;background:#000;color:#E0F354;font-weight:700;font-size:20px;padding:10px 0;white-space:nowrap;overflow:hidden}
+.br-marquee div{display:inline-block;animation:br-mq 16s linear infinite}
+@keyframes br-mq{to{transform:translateX(-50%)}}
+
+/* ===== 8 DEVELOPER DARK (batch 2) ===== */
+#dev{background:#01010D;color:#EDEBFF;
+  background-image:linear-gradient(rgba(139,107,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(139,107,255,.08) 1px,transparent 1px);background-size:56px 56px}
+.dv-wrap{width:min(1100px,100%);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.dv-wrap{grid-template-columns:1fr}}
+#dev h2{font-weight:650;font-size:clamp(46px,5.6vw,84px);line-height:1;letter-spacing:-.04em;margin:0;background:linear-gradient(180deg,#fff,#9c8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dev p{color:#9C9CBE}
+.dv-pill{display:inline-flex;align-items:center;gap:8px;font:500 13px "JetBrains Mono";color:#88F9C0;padding:6px 12px;border:1px solid rgba(136,249,192,.3);border-radius:999px;margin-bottom:18px}
+.dv-term{position:relative;border-radius:16px;padding:1px;background:conic-gradient(from var(--a),transparent 70%,#6331FB 85%,#88F9C0 92%,transparent);animation:dv-beam 4s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes dv-beam{to{--a:360deg}}
+.dv-inner{background:#08081E;border-radius:15px;padding:18px 20px;font:400 14px/1.75 "JetBrains Mono";min-height:250px}
+.dv-dots{display:flex;gap:7px;margin-bottom:12px}.dv-dots i{width:11px;height:11px;border-radius:50%;background:#2a2a48}
+.dv-code .k{color:#9c8cff}.dv-code .s{color:#88F9C0}.dv-code .c{color:#5f5f85}
+.dv-cursor{display:inline-block;width:8px;height:16px;background:#88F9C0;vertical-align:-3px;animation:dv-blink 1s steps(1) infinite}
+@keyframes dv-blink{50%{opacity:0}}
+
+/* ===== 9 ISOMETRIC (batch 2 on light) ===== */
+#iso{background:#F2EFFF;color:#1b1150}
+.iso-wrap{width:min(1150px,100%);display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+@media(max-width:900px){.iso-wrap{grid-template-columns:1fr}}
+#iso h2{font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.04em;margin:0}
+#iso p{color:#5b5288}
+#iso svg{width:100%;height:auto}
+
+/* ===== 10 KINETIC TYPE (batch 1) ===== */
+#kinetic{background:#FD550A;color:#015D47;place-items:center;padding:0}
+.kn-rows{width:100%;display:grid;gap:0;transform:rotate(-4deg) scale(1.08)}
+.kn-row{white-space:nowrap;font-weight:900;font-size:clamp(70px,11vw,170px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.kn-row div{display:inline-block;animation:kn-l 22s linear infinite}
+.kn-row.r div{animation:kn-r 22s linear infinite}
+.kn-row.y{color:#E0F354}
+.kn-row .o{-webkit-text-stroke:3px #015D47;color:transparent}
+@keyframes kn-l{to{transform:translateX(-50%)}}
+@keyframes kn-r{from{transform:translateX(-50%)}to{transform:none}}
+.kn-flex{animation:kn-w 2.6s ease-in-out infinite}
+@keyframes kn-w{0%,100%{font-weight:200}50%{font-weight:900}}
+
+/* ===== 11 DATA-VIZ SCROLLYTELLING (batch 3) ===== */
+#dataviz{background:#072D59;color:#DBF2FC}
+.dz-wrap{width:min(1100px,100%);display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+@media(max-width:900px){.dz-wrap{grid-template-columns:1fr}}
+#dataviz h2{font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0;color:#fff}
+#dataviz p{color:#9FC6DD}
+.dz-tabs{display:flex;gap:6px;background:rgba(219,242,252,.08);padding:5px;border-radius:999px;width:max-content;margin-top:18px}
+.dz-tabs button{border:0;border-radius:999px;padding:9px 16px;font:600 13px "Inter Tight";background:transparent;color:#9FC6DD;cursor:pointer}
+.dz-tabs button.on{background:#FD6E88;color:#072D59}
+.dz-chart{position:relative;height:56vh;display:flex;align-items:flex-end;gap:4%;padding:0 2% 34px;border-bottom:1px solid rgba(219,242,252,.2)}
+.dz-bar{flex:1;background:linear-gradient(180deg,#9FC6DD,#5E93CB);border-radius:10px 10px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);position:relative}
+.dz-bar.hero{background:linear-gradient(180deg,#FD6E88,#c94a68)}
+.dz-bar span{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-size:12px;color:#9FC6DD}
+.dz-bar b{position:absolute;top:-28px;left:0;right:0;text-align:center;font-size:15px;color:#fff}
+.dz-line{position:absolute;inset:0 2% 34px;width:96%;height:calc(100% - 34px);pointer-events:none}
+.dz-line path{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2s ease .6s}
+.in .dz-line path{stroke-dashoffset:0}
+
+/* ===== 12 ORGANIC / GRAIN (batch 1 muted) ===== */
+#organic{background:#EFE5CF;color:#123d30}
+#organic::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.og-wrap{position:relative;z-index:2;text-align:center;max-width:900px}
+#organic h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:-.02em;margin:0}
+#organic h2 .u{position:relative;display:inline-block;font-style:italic}
+#organic svg.draw path{fill:none;stroke:#FD550A;stroke-width:4;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.8s ease .5s}
+.in #organic svg.draw path,#organic.in svg.draw path{stroke-dashoffset:0}
+#organic .u svg{position:absolute;left:-4%;bottom:-18px;width:108%;height:30px}
+#organic p{font-family:Fraunces,serif;font-size:21px;color:#3a5a4c;max-width:560px;margin:28px auto 0}
+.og-blob{position:absolute;border-radius:58% 42% 61% 39%/49% 57% 43% 51%;opacity:.5;animation:og-morph 14s ease-in-out infinite alternate;z-index:1}
+.og-blob.a{width:340px;height:340px;background:#015D47;left:-80px;top:10%;opacity:.18}
+.og-blob.b{width:260px;height:260px;background:#FD550A;right:-60px;bottom:12%;opacity:.2;animation-duration:18s}
+@keyframes og-morph{to{border-radius:39% 61% 42% 58%/58% 41% 59% 42%;transform:rotate(25deg) translate(20px,10px)}}
+
+/* ===== 13 CLAYMORPHISM (batch 3 pastel) ===== */
+#clay{background:#E3F2FB;color:#173a63}
+.cl-wrap{width:min(1100px,100%);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.cl-wrap{grid-template-columns:1fr}}
+#clay h2{font-weight:800;font-size:clamp(44px,5.8vw,86px);line-height:1;letter-spacing:-.04em;margin:0}
+.cl-btn{display:inline-block;margin-top:26px;padding:16px 28px;border-radius:24px;background:#FD6E88;color:#fff;font-weight:700;
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),inset 0 6px 10px rgba(255,255,255,.45),0 14px 24px -8px rgba(253,110,136,.6)}
+.cl-stage{position:relative;height:60vh}
+.cl-obj{position:absolute;border-radius:40%;animation:cl-float 4.5s ease-in-out infinite;
+  box-shadow:inset -14px -18px 28px rgba(0,0,0,.14),inset 14px 16px 26px rgba(255,255,255,.6),0 30px 40px -18px rgba(23,58,99,.35)}
+.cl-obj.a{width:200px;height:200px;background:#FD6E88;left:12%;top:16%}
+.cl-obj.b{width:150px;height:150px;background:#7DB6DB;left:56%;top:6%;border-radius:50%;animation-delay:-1.4s}
+.cl-obj.c{width:230px;height:150px;background:#2c5b91;left:40%;top:52%;border-radius:60px;animation-delay:-2.6s}
+.cl-obj.d{width:90px;height:90px;background:#fff;left:18%;top:66%;border-radius:50%;animation-delay:-.8s}
+@keyframes cl-float{50%{transform:translateY(-22px) rotate(4deg)}}
+
+/* ===== 14 IMMERSIVE 3D (batch 2) ===== */
+#space{background:radial-gradient(70% 60% at 50% 50%,#160c4a,#01010D 70%);perspective:1100px}
+.sp-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#88F9C0,transparent),radial-gradient(1px 1px at 85% 20%,#fff,transparent),radial-gradient(1px 1px at 10% 70%,#fff,transparent);background-size:300px 300px;opacity:.6;animation:sp-drift 60s linear infinite}
+@keyframes sp-drift{to{background-position:300px 300px}}
+.sp-scene{position:relative;width:260px;height:260px;transform-style:preserve-3d;transform:rotateX(var(--rx,-18deg)) rotateY(var(--ry,30deg));transition:transform .4s ease-out}
+.sp-cube{position:absolute;inset:0;transform-style:preserve-3d;animation:sp-rot 16s linear infinite}
+.sp-cube div{position:absolute;inset:0;border:2px solid #88F9C0;background:linear-gradient(135deg,rgba(99,49,251,.55),rgba(99,49,251,.12));box-shadow:0 0 40px rgba(99,49,251,.5) inset}
+.sp-cube .f1{transform:translateZ(130px)}.sp-cube .f2{transform:rotateY(180deg) translateZ(130px)}.sp-cube .f3{transform:rotateY(90deg) translateZ(130px)}
+.sp-cube .f4{transform:rotateY(-90deg) translateZ(130px)}.sp-cube .f5{transform:rotateX(90deg) translateZ(130px)}.sp-cube .f6{transform:rotateX(-90deg) translateZ(130px)}
+.sp-ring{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px;border-radius:50%;border:1px solid rgba(136,249,192,.45);transform:rotateX(74deg);animation:sp-ring 10s linear infinite}
+.sp-ring.b{width:680px;height:680px;margin:-340px;border-color:rgba(139,107,255,.4);animation-duration:16s;animation-direction:reverse}
+@keyframes sp-rot{to{transform:rotateY(360deg) rotateX(360deg)}}
+@keyframes sp-ring{to{transform:rotateX(74deg) rotateZ(360deg)}}
+.sp-copy{position:absolute;left:6vw;bottom:16vh;z-index:3}
+.sp-copy h2{font-weight:700;font-size:clamp(44px,6vw,92px);letter-spacing:-.045em;line-height:.95;margin:0}
+.sp-copy h2 i{font-style:normal;color:#88F9C0}
+
+/* ===== 15 QUIET LUXURY (forest green accent) ===== */
+#luxury{background:#FAF8F4;color:#1d1d1b;text-align:center}
+.lx-kick{font:500 11px "Inter Tight";letter-spacing:.42em;text-transform:uppercase;color:#7c7a72}
+#luxury h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(46px,6.4vw,96px);line-height:1.05;letter-spacing:-.01em;margin:26px 0}
+#luxury h2 em{font-style:italic}
+.lx-line{width:0;height:1px;background:#015D47;margin:0 auto;transition:width 2.4s cubic-bezier(.2,.8,.2,1) .6s}
+.in .lx-line{width:120px}
+#luxury p{font-family:Fraunces,serif;font-size:18px;color:#5d5b55;max-width:460px;margin:26px auto 0;line-height:1.7}
+#luxury .rv{transition-duration:2.2s}
+.lx-link{display:inline-block;margin-top:34px;font:500 12px "Inter Tight";letter-spacing:.3em;text-transform:uppercase;color:#015D47;border-bottom:1px solid #015D47;padding-bottom:6px}
+
+/* ===== END ===== */
+#end{background:#000;text-align:center}
+#end h2{font-weight:700;font-size:clamp(40px,5vw,76px);letter-spacing:-.04em;margin:0}
+#end p{color:#aaa;max-width:640px;margin:18px auto 0}
+
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition-duration:.01ms!important} .rv{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- gradient map: dark parts -> deep indigo, light parts -> mint (the "accent as light" trick) -->
+  <filter id="duotone-mint" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.20 0.30 0.45 0.62 0.78"/>
+      <feFuncG type="table" tableValues="0.07 0.12 0.35 0.88 1.00"/>
+      <feFuncB type="table" tableValues="0.60 0.95 0.95 0.80 0.85"/>
+    </feComponentTransfer>
+    <feGaussianBlur stdDeviation="9 0"/>
+  </filter>
+</svg>
+
+<nav id="index"></nav>
+
+<section id="intro" data-name="Start">
+  <div>
+    <h1 class="rv">Ways to design<br>a client website.</h1>
+    <p class="rv d1">Scroll. Every screen is a different design concept, moving, with its name and what it suits.</p>
+    <div class="chips rv d2">
+      <span>Cinematic keynote</span><span>Fluted glass</span><span>Colour-drenched</span><span>Bento grid</span><span>Swiss</span><span>Editorial</span><span>Neo-brutalism</span><span>Developer dark</span><span>Isometric</span><span>Kinetic type</span><span>Data-viz story</span><span>Organic</span><span>Clay</span><span>Immersive 3D</span><span>Quiet luxury</span>
+    </div>
+  </div>
+</section>
+
+<section id="keynote" data-name="Cinematic keynote">
+  <div class="tag">01 · Cinematic keynote</div>
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 90 H520 L548 90 L566 24 L588 132 L606 60 L624 90 H860 L884 90 L898 44 L916 120 L932 80 L950 90 H1440"/><path class="beat" d="M0 90 H520 L548 90 L566 24 L588 132 L606 60 L624 90 H860 L884 90 L898 44 L916 120 L932 80 L950 90 H1440"/></svg>
+  <div><h2 class="rv">Know your<br>number<i>.</i></h2><p class="rv d1">Before the buyer does.</p></div>
+  <div class="note"><b>Look:</b> dark stage, enormous type, one idea per screen, one accent. <b>Motion:</b> scenes play as you scroll. <b>Best for:</b> premium brands with a story.</div>
+</section>
+
+<section id="fluted" class="light" data-name="Fluted glass">
+  <div class="tag">02 · Fluted glass + gradient orb</div>
+  <div>
+    <h2 class="rv"><span class="thin">Visionary</span><span class="ital">Intelligence</span></h2>
+    <p class="rv d1">Light, airy, soft edges. The mood lives in gradients and glass; one striking object carries the page.</p>
+    <span class="btn rv d2">Free consultation</span>
+  </div>
+  <div class="fl-vis rv d2" id="flVis" aria-hidden="true"></div>
+  <div class="note"><b>Look:</b> 60% light colour, 30% deep colour, 10% accent; a gradient orb seen through ribbed glass. <b>Motion:</b> the orb turns slowly; the glass bends toward your mouse. <b>Best for:</b> AI, tech, consulting.</div>
+</section>
+
+<section id="drench" data-name="Colour-drenched">
+  <div class="tag">03 · Colour-drenched, accent as light</div>
+  <div class="dr-photo" aria-hidden="true"><img src="img/clinic-team.jpg" alt=""></div>
+  <div class="dr-tint"></div><div class="dr-flute"></div>
+  <div class="dr-cards">
+    <div class="dr-card rv d1">Delivered to Snowflake<b>09:12 · live</b></div>
+    <div class="dr-card rv d2">Trial access<b>30 days · 3 fields</b></div>
+    <div class="dr-card rv d3">Requests today<b>0 open</b></div>
+  </div>
+  <div class="dr-copy">
+    <h2 class="rv">Your personal<br>data companion</h2>
+    <p class="rv d1">The brand colour floods the whole page. White is the ink. The accent lives only inside the photo, as light.</p>
+    <span class="btn rv d2">Try for free</span>
+  </div>
+  <div class="note"><b>Look:</b> brand colour edge to edge, white type and glass cards, the photo colour-graded so the subject glows in the accent. <b>Motion:</b> motion-blurred photo drifting behind ribbed glass. <b>Best for:</b> health, fitness, consumer apps, bold SaaS.</div>
+</section>
+
+<section id="bento" class="light" data-name="Bento grid">
+  <div class="tag">04 · Bento grid</div>
+  <div class="bt-grid">
+    <div class="bt big rv"><small style="color:#9FC6DD">Overview</small><h3>Everything,<br>at a glance<i>.</i></h3><p style="color:#9FC6DD;max-width:300px">Tiles of different sizes, each one a tiny live showcase.</p></div>
+    <div class="bt rv d1"><small>Uptime</small><div class="num" id="btNum">0%</div></div>
+    <div class="bt rv d2"><small>Goal</small><svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg></div>
+    <div class="bt wide rv d2"><small>Growth</small><svg class="spark" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 70 C40 66 60 50 100 54 S170 30 210 36 S280 14 320 18 S380 6 400 4"/></svg></div>
+    <div class="bt rv d3"><small>Auto-pilot</small><div class="toggle"></div></div>
+    <div class="bt rv d3"><small>Team</small><div class="avatars"><span></span><span></span><span></span></div></div>
+    <div class="bt wide rv d4"><small>Status</small><div class="live"><i></i>All systems live</div></div>
+  </div>
+  <div class="note"><b>Look:</b> a tidy mosaic of rounded tiles, one big hero tile. <b>Motion:</b> every tile animates on its own (counters, rings, toggles). <b>Best for:</b> products with many features. (Tidy tiles, not "blocks and bricks", when each tile has one job.)</div>
+</section>
+
+<section id="swiss" class="light" data-name="Swiss">
+  <div class="tag">05 · Swiss / typographic</div>
+  <div class="sw-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="sw-wrap">
+    <div class="sw-meta rv">No. 05 — Strategy<br>Est. 2026</div>
+    <h2 class="sw-h">Clarity.</h2>
+    <div class="sw-cols rv d2">
+      <div><b>01 / Grid</b>Everything sits on a strict 12-column grid you can almost see.</div>
+      <div><b>02 / Type</b>Giant, tight, black sans-serif type is the image.</div>
+      <div><b>03 / Colour</b>Black, white and exactly one signal colour.</div>
+    </div>
+    <div class="sw-block"></div>
+  </div>
+  <div class="note"><b>Look:</b> rigorous grid, asymmetry, huge type, black and white plus one colour. <b>Motion:</b> precise slides along grid lines. <b>Best for:</b> finance, consulting, law, architecture.</div>
+</section>
+
+<section id="editorial" class="light" data-name="Editorial">
+  <div class="tag">06 · Editorial / magazine</div>
+  <div>
+    <div class="ed-kick rv">The Exit Issue</div>
+    <h2 class="rv d1">The number in your head is <em>probably wrong.</em></h2>
+    <div class="ed-cols rv d2">
+      <p>Most owners carry a figure for years before anyone tests it. Then a buyer arrives, opens the books, and the conversation changes.</p>
+      <p>Reads like a magazine: serif headlines, columns, a drop cap and real photography set with space around it.</p>
+    </div>
+    <p class="ed-quote rv d3">"Every problem a buyer finds is a reason to pay less."</p>
+  </div>
+  <div class="rv d2"><div class="ed-photo"><img id="edImg" src="img/dental-practice.jpg" alt="A quiet dental practice room"></div><div class="ed-cap">Photo: Harrison Keely, CC BY 4.0</div></div>
+  <div class="note"><b>Look:</b> elegant serif, columns, pull quotes, photography given room. <b>Motion:</b> slow photo parallax, words fading in like turning a page. <b>Best for:</b> advisors, thought leadership, premium services.</div>
+</section>
+
+<section id="brutal" data-name="Neo-brutalism">
+  <div class="br-marquee" aria-hidden="true"><div>BOLD ★ LOUD ★ HONEST ★ NO GRADIENTS ★ THICK LINES ★ HARD SHADOWS ★ BOLD ★ LOUD ★ HONEST ★ NO GRADIENTS ★ THICK LINES ★ HARD SHADOWS ★ </div></div>
+  <div class="tag">07 · Neo-brutalism</div>
+  <div class="br-wrap">
+    <div>
+      <h2 class="rv">Say it <span>loud</span><br>and mean it.</h2>
+      <a class="br-btn rv d1">Press me</a>
+    </div>
+    <div class="br-card rv d2">
+      <div class="br-sticker">NEW!</div>
+      <h4>Launch progress</h4>
+      <div>Flat colour blocks, 3px black outlines, hard shadows. Buttons physically press down.</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+  <div class="note"><b>Look:</b> flat bold colours, thick black borders, hard offset shadows, playful stickers. <b>Motion:</b> snappy, buttons that press, wobbling stickers, marquees. <b>Best for:</b> startups, creators, youth brands. (Batch 1 colours.)</div>
+</section>
+
+<section id="dev" data-name="Developer dark">
+  <div class="tag">08 · Developer dark mode</div>
+  <div class="dv-wrap">
+    <div>
+      <span class="dv-pill rv">● v2.0 now live</span>
+      <h2 class="rv d1">Ship data,<br>not tickets.</h2>
+      <p class="rv d2">Black canvas, faint grid, mono type, code that types itself and a light beam running round the edges.</p>
+    </div>
+    <div class="dv-term rv d2"><div class="dv-inner"><div class="dv-dots"><i></i><i></i><i></i></div><div class="dv-code" id="code"></div></div></div>
+  </div>
+  <div class="note"><b>Look:</b> near-black, grid lines, monospace, glowing accents. <b>Motion:</b> typing code, travelling light beams, lines drawing. <b>Best for:</b> data and developer infrastructure.</div>
+</section>
+
+<section id="iso" class="light" data-name="Isometric">
+  <div class="tag">09 · Isometric world</div>
+  <div class="iso-wrap">
+    <div><h2 class="rv">Show the machine.</h2><p class="rv d1">The product drawn as a little 3D world at an angle. Raw data goes in, packages come out, and everything moves along its path.</p></div>
+    <svg id="isoSvg" viewBox="0 0 700 420" aria-hidden="true"></svg>
+  </div>
+  <div class="note"><b>Look:</b> clean isometric illustration of how the product works. <b>Motion:</b> items travel along conveyor paths; parts assemble. <b>Best for:</b> explaining a process, pipeline or system.</div>
+</section>
+
+<section id="kinetic" data-name="Kinetic type">
+  <div class="tag">10 · Kinetic typography</div>
+  <div class="kn-rows" aria-hidden="true">
+    <div class="kn-row"><div>Words are the picture · Words are the picture · </div></div>
+    <div class="kn-row r y"><div><span class="kn-flex">Stretch</span> · <span class="o">Bend</span> · Move · <span class="kn-flex">Stretch</span> · <span class="o">Bend</span> · Move · </div></div>
+    <div class="kn-row"><div><span class="o">No images</span> needed · <span class="o">No images</span> needed · </div></div>
+  </div>
+  <div class="note"><b>Look:</b> type is the whole visual: huge, outlined, stretching. <b>Motion:</b> marquees in opposite directions, letters changing weight live. <b>Best for:</b> bold messages, agencies, events, launches. (Batch 1 colours.)</div>
+</section>
+
+<section id="dataviz" data-name="Data-viz story">
+  <div class="tag">11 · Data-viz scrollytelling</div>
+  <div class="dz-wrap">
+    <div>
+      <h2 class="rv">Let the numbers<br>tell the story.</h2>
+      <p class="rv d1">Charts carry the narrative and change as you scroll or tap, like the New York Times explainers.</p>
+      <div class="dz-tabs rv d2"><button class="on" data-set="0">Today</button><button data-set="1">After 18 months</button></div>
+    </div>
+    <div class="dz-chart rv d1" id="chart">
+      <svg class="dz-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5 80 L27 70 L50 62 L72 42 L95 18"/></svg>
+    </div>
+  </div>
+  <div class="note"><b>Look:</b> charts and big numbers instead of photos. <b>Motion:</b> bars grow, lines draw, values re-animate on toggle. <b>Best for:</b> anything with a number story (finance, results, impact). (Illustrative data.)</div>
+</section>
+
+<section id="organic" class="light" data-name="Organic">
+  <div class="og-blob a"></div><div class="og-blob b"></div>
+  <div class="tag">12 · Organic / grain</div>
+  <div class="og-wrap">
+    <h2 class="rv">Made by <span class="u">people<svg class="draw" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M4 18 C60 6 110 26 160 14 S250 8 296 16"/></svg></span>,<br>for people.</h2>
+    <p class="rv d1">Paper texture, hand-drawn lines, natural colours and soft shapes that slowly breathe.</p>
+  </div>
+  <div class="note"><b>Look:</b> warm paper grain, serif, hand-drawn marks, natural palette. <b>Motion:</b> lines drawing like a pen, shapes slowly morphing. <b>Best for:</b> wellness, food, home services, people-first brands.</div>
+</section>
+
+<section id="clay" class="light" data-name="Claymorphism">
+  <div class="tag">13 · Claymorphism / soft 3D</div>
+  <div class="cl-wrap">
+    <div><h2 class="rv">Soft, squishy,<br>friendly.</h2><p class="rv d1" style="color:#4d6f94">Puffy shapes with inner light and shadow, like modelling clay.</p><span class="cl-btn rv d2">Get started</span></div>
+    <div class="cl-stage" aria-hidden="true"><div class="cl-obj a"></div><div class="cl-obj b"></div><div class="cl-obj c"></div><div class="cl-obj d"></div></div>
+  </div>
+  <div class="note"><b>Look:</b> rounded 3D objects, pastel colours, inner shadows. <b>Motion:</b> floating, bouncy, squishy. <b>Best for:</b> friendly apps, education, health for families.</div>
+</section>
+
+<section id="space" data-name="Immersive 3D">
+  <div class="sp-stars"></div>
+  <div class="tag">14 · Immersive 3D</div>
+  <div class="sp-ring"></div><div class="sp-ring b"></div>
+  <div class="sp-scene" id="spScene"><div class="sp-cube"><div class="f1"></div><div class="f2"></div><div class="f3"></div><div class="f4"></div><div class="f5"></div><div class="f6"></div></div></div>
+  <div class="sp-copy"><h2 class="rv">Step inside<br>the product<i>.</i></h2></div>
+  <div class="note"><b>Look:</b> a real 3D space with depth and light. <b>Motion:</b> objects rotate, the scene tilts with your mouse; full versions fly the camera as you scroll (WebGL). <b>Best for:</b> high-end launches. Heavier to build.</div>
+</section>
+
+<section id="luxury" class="light" data-name="Quiet luxury">
+  <div class="tag">15 · Quiet luxury</div>
+  <div>
+    <div class="lx-kick rv">Private client services</div>
+    <h2 class="rv d1">Wealth, <em>quietly</em> kept.</h2>
+    <div class="lx-line"></div>
+    <p class="rv d2">Space is the luxury. Thin serif, one deep accent, and nothing that hurries.</p>
+    <a class="lx-link rv d3">Arrange a conversation</a>
+  </div>
+  <div class="note"><b>Look:</b> lots of white space, thin serif, monochrome plus one rich accent. <b>Motion:</b> very slow fades, a single line drawing. <b>Best for:</b> private wealth, premium advisory, hospitality.</div>
+</section>
+
+<section id="end" data-name="Choose">
+  <div>
+    <h2 class="rv">Pick one per client.</h2>
+    <p class="rv d1">Style + the client's own story + one signature interaction + a colour ratio = a site nobody else has. Mix two styles if it serves the story (for example Developer dark + Isometric for a data company).</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = [...document.querySelectorAll('section')];
+
+  // side index
+  const idx = document.getElementById('index');
+  sections.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = '<span>' + s.dataset.name + '</span>'; idx.appendChild(a); });
+  const dots = [...idx.children];
+
+  // in-view: start that section's motion
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    e.target.classList.toggle('in', e.isIntersecting);
+    if (e.isIntersecting) { dots.forEach((d, i) => d.classList.toggle('on', sections[i] === e.target)); onEnter(e.target.id); }
+  }), { threshold: .45 });
+  sections.forEach(s => io.observe(s));
+
+  const once = {};
+  function onEnter(id) {
+    if (id === 'bento' && !once.bento) { once.bento = 1; count(document.getElementById('btNum'), 99.9, v => v.toFixed(1) + '%'); }
+    if (id === 'dev' && !once.dev) { once.dev = 1; typeCode(); }
+    if (id === 'dataviz') setChart(0);
+  }
+  function count(el, to, fmt) { if (reduce) { el.textContent = fmt(to); return; } const t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+  /* 02 fluted glass: the same scene repeated in vertical strips, each shifted = refraction */
+  const vis = document.getElementById('flVis'); const N = 16; let strips = [];
+  function buildFlutes() {
+    vis.innerHTML = ''; strips = [];
+    const w = vis.clientWidth, h = vis.clientHeight, sw = w / N;
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement('div'); s.className = 'fl-strip'; s.style.left = (i * sw) + 'px'; s.style.width = Math.ceil(sw) + 1 + 'px';
+      const sc = document.createElement('div'); sc.className = 'fl-scene'; sc.style.width = w + 'px';
+      sc.innerHTML = '<div class="fl-band"></div><div class="fl-orb"></div>';
+      s.appendChild(sc); vis.appendChild(s); strips.push({ sc, base: -i * sw, i });
+    }
+    shiftFlutes(.5);
+  }
+  function shiftFlutes(mx) { strips.forEach(({ sc, base, i }) => { const k = Math.sin(i * 1.3) * 18 + (mx - .5) * (i - N / 2) * 6; sc.style.transform = `translateX(${base + k}px) scaleX(1.06)`; }); }
+  buildFlutes(); addEventListener('resize', buildFlutes);
+  if (!reduce) document.getElementById('fluted').addEventListener('pointermove', e => { const r = vis.getBoundingClientRect(); shiftFlutes((e.clientX - r.left) / r.width); });
+
+  /* 06 editorial parallax */
+  const ed = document.getElementById('editorial'), edImg = document.getElementById('edImg');
+  addEventListener('scroll', () => { if (reduce) return; const r = ed.getBoundingClientRect(); const p = (innerHeight - r.top) / (innerHeight + r.height); edImg.style.transform = `translateY(${(p - .5) * -60}px)`; }, { passive: true });
+
+  /* 08 code typing */
+  const lines = [
+    ['<span class="c">// package a dataset as a product</span>'],
+    ['<span class="k">const</span> product = dataset.<span class="k">package</span>(<span class="s">"eur_futures"</span>, {'],
+    ['  fields: [<span class="s">"price"</span>, <span class="s">"volume"</span>],'],
+    ['  access: { trial: <span class="s">"30d"</span> },'],
+    ['  deliver: <span class="s">"snowflake"</span>'],
+    ['});'],
+    ['<span class="c">// ✓ access live in 2 minutes</span>']
+  ];
+  function typeCode() {
+    const box = document.getElementById('code'); box.innerHTML = '';
+    if (reduce) { box.innerHTML = lines.map(l => l[0]).join('<br>'); return; }
+    let i = 0;
+    const next = () => { if (i >= lines.length) { box.insertAdjacentHTML('beforeend', '<span class="dv-cursor"></span>'); return; } const div = document.createElement('div'); div.innerHTML = lines[i][0]; div.style.opacity = 0; box.appendChild(div);
+      let o = 0; const fade = () => { o += .12; div.style.opacity = Math.min(1, o); if (o < 1) requestAnimationFrame(fade); }; fade(); i++; setTimeout(next, 420); };
+    next();
+  }
+
+  /* 09 isometric pipeline drawn in SVG */
+  const iso = document.getElementById('isoSvg'), NS = 'http://www.w3.org/2000/svg';
+  const P = (x, y, z) => [330 + (x - y) * 0.866 * 54, 175 + (x + y) * 0.5 * 54 - z * 54];
+  function box(x, y, z, w, d, h, top, left, right) {
+    const pts = c => c.map(p => P(...p).join(',')).join(' ');
+    const g = document.createElementNS(NS, 'g');
+    [[pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]), top],
+     [pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]), left],
+     [pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]), right]].forEach(([p, c]) => { const pg = document.createElementNS(NS, 'polygon'); pg.setAttribute('points', p); pg.setAttribute('fill', c); pg.setAttribute('stroke', '#1b1150'); pg.setAttribute('stroke-opacity', '.15'); g.appendChild(pg); });
+    iso.appendChild(g);
+  }
+  // conveyor
+  box(-4, 1.2, 0, 10, .6, .15, '#d9d1ff', '#b9acff', '#a596ff');
+  box(-4.2, .6, 0, 1.8, 1.8, 1.4, '#6331FB', '#4b20d6', '#3a14b3');   // raw data block
+  box(-.6, .7, 0, 1.6, 1.6, 1, '#8B6BFF', '#6d4cf0', '#5a39dd');      // packaging station
+  box(3.4, .6, 0, 1.8, 1.8, .9, '#88F9C0', '#5ee0a2', '#47c98b');     // shipped
+  const path = (() => { const a = P(-2.3, 1.5, .3), b = P(5.6, 1.5, .3); return `M${a[0]},${a[1]} L${b[0]},${b[1]}`; })();
+  for (let k = 0; k < 4; k++) {
+    const g = document.createElementNS(NS, 'g');
+    const s = 12; const c = [P(0, 0, 0)]; // small cube drawn around origin then moved by animateMotion
+    const cube = document.createElementNS(NS, 'polygon');
+    cube.setAttribute('points', `0,-${s} ${s * .87},-${s / 2} ${s * .87},${s / 2} 0,${s} -${s * .87},${s / 2} -${s * .87},-${s / 2}`);
+    cube.setAttribute('fill', k % 2 ? '#88F9C0' : '#6331FB'); cube.setAttribute('stroke', '#fff'); cube.setAttribute('stroke-width', '1.5');
+    g.appendChild(cube);
+    if (!reduce) { const am = document.createElementNS(NS, 'animateMotion'); am.setAttribute('dur', '6s'); am.setAttribute('repeatCount', 'indefinite'); am.setAttribute('begin', (k * 1.5) + 's'); am.setAttribute('path', path); g.appendChild(am); }
+    else g.setAttribute('transform', `translate(${P(1 + k, 1.5, .3).join(',')})`);
+    iso.appendChild(g);
+  }
+  [['Raw data', -3.3, 2.6], ['Package', .2, 2.6], ['Deliver', 4.3, 2.6]].forEach(([t, x, y]) => { const [px, py] = P(x, y, 0); const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', px); tx.setAttribute('y', py + 34); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-family', 'Inter Tight'); tx.setAttribute('font-weight', '600'); tx.setAttribute('font-size', '15'); tx.setAttribute('fill', '#1b1150'); tx.textContent = t; iso.appendChild(tx); });
+
+  /* 11 data-viz chart */
+  const chart = document.getElementById('chart');
+  const labels = ['Books', 'EBITDA', 'Owner', 'Legal', 'Value'];
+  const sets = [[42, 55, 30, 48, 62], [86, 82, 74, 88, 94]];
+  labels.forEach((l, i) => { const b = document.createElement('div'); b.className = 'dz-bar' + (i === 4 ? ' hero' : ''); b.innerHTML = `<b></b><span>${l}</span>`; chart.appendChild(b); });
+  function setChart(n) {
+    [...chart.querySelectorAll('.dz-bar')].forEach((b, i) => { b.style.height = sets[n][i] + '%'; b.querySelector('b').textContent = sets[n][i]; });
+    document.querySelectorAll('.dz-tabs button').forEach(x => x.classList.toggle('on', +x.dataset.set === n));
+  }
+  document.querySelectorAll('.dz-tabs button').forEach(b => b.addEventListener('click', () => setChart(+b.dataset.set)));
+
+  /* 14 3D tilt with the mouse */
+  const space = document.getElementById('space'), scene = document.getElementById('spScene');
+  if (!reduce) space.addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; scene.style.setProperty('--ry', (30 + x * 40) + 'deg'); scene.style.setProperty('--rx', (-18 - y * 30) + 'deg'); });
+})();
+</script>
+</body>
+</html>

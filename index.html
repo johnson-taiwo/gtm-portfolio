@@ -1,372 +1,861 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Johnson Taiwo, GTM Engineer</title>
-  <meta name="description" content="GTM Engineer with a seller's brain and a builder's hands. Full-cycle B2B sales background. Now building the GTM infrastructure that makes those conversations possible at scale.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johnson Taiwo · GTM Engineer · RevOps</title>
+<meta name="description" content="Johnson Taiwo, GTM Engineer and RevOps. I engineer the whole go-to-market system, from strategy and signals to booked meetings and the RevOps that keeps revenue running.">
+<meta property="og:title" content="Johnson Taiwo · GTM Engineer · RevOps">
+<meta property="og:description" content="Generate · Build · Run. Seller's brain, builder's hands: GTM engineering and RevOps, from signals to booked meetings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johnson-taiwo.github.io/gtm-portfolio/">
+<meta property="og:image" content="https://johnson-taiwo.github.io/gtm-portfolio/assets/headshot.jpg">
+<script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* palette: the only place colours are defined. Swap these three to recolour the page */
+  --navy:#072D59;      /* primary: trust, the stage */
+  --white:#FCFFFF;     /* primary: clean data */
+  --accent:#FD550A;    /* highlight: the booked call. Used sparingly */
+  /* tints, all derived from the three above */
+  --navy-deep:color-mix(in srgb,var(--navy) 60%,black);
+  --navy-mute:color-mix(in srgb,var(--navy) 68%,var(--white));
+  --on-navy:color-mix(in srgb,var(--white) 72%,var(--navy));
+  --tint:color-mix(in srgb,var(--navy) 9%,var(--white));
+  --tint-2:color-mix(in srgb,var(--navy) 18%,var(--white));
+  --line:color-mix(in srgb,var(--navy) 9%,transparent);
+  --line-2:color-mix(in srgb,var(--navy) 16%,transparent);
+  --line-dark:color-mix(in srgb,var(--white) 12%,transparent);
+  --font:"Inter Tight",system-ui,-apple-system,"SF Pro Display",sans-serif;
+  --pad:4vw;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{background:var(--white);scroll-behavior:smooth}
+.rm{scroll-behavior:auto}
+body{margin:0;font:400 18px/1.5 var(--font);color:var(--navy);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--navy);color:var(--white);padding:10px 14px;border-radius:8px}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Johnson Taiwo, GTM Engineer">
-  <meta property="og:description" content="GTM Engineer With a Seller's Brain and a Builder's Hands. Full-cycle B2B sales background. Now building the GTM infrastructure that makes conversations happen at scale.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://johnson-taiwo.github.io/gtm-portfolio">
-  <meta property="og:image" content="assets/headshot.jpg">
+/* type */
+.mega{font-weight:800;font-size:clamp(42px,5.6vw,88px);line-height:.94;letter-spacing:-.05em}
+.big{font-weight:780;font-size:clamp(38px,5.2vw,80px);line-height:.94;letter-spacing:-.05em}
+.title{font-weight:700;font-size:clamp(26px,3.1vw,44px);line-height:1.08;letter-spacing:-.03em}
+.sub{font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-.01em;color:var(--navy-mute)}
+.spec{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.mute{color:var(--navy-mute)}
+.dark .mute{color:var(--on-navy)}
+.o{color:var(--accent)}
+.fine{font-size:13px;line-height:1.45;color:var(--navy-mute);max-width:52ch}
+.dark .fine{color:var(--on-navy)}
+.wrap{position:relative;z-index:1;padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.dark{background:var(--navy);color:var(--white)}
+.sec{padding:clamp(90px,13vh,150px) 0}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+/* Swiss grid lines */
+.gl{position:relative}
+.gl::before{content:"";position:absolute;inset:0 var(--pad);pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100% / 12));border-right:1px solid var(--line)}
+.dark.gl::before{background:repeating-linear-gradient(to right,var(--line-dark) 0 1px,transparent 1px calc(100% / 12));border-right-color:var(--line-dark)}
 
-  <link rel="stylesheet" href="style.css">
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  background:color-mix(in srgb,var(--white) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background .4s,color .4s}
+nav.dark{background:color-mix(in srgb,var(--navy) 62%,transparent);color:var(--white)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:22px;text-decoration:none}
+.brand i{width:20px;height:20px;background:currentColor;clip-path:polygon(0 0,100% 0,62% 55%,62% 100%,38% 100%,38% 55%)}
+nav .links{display:flex;gap:26px;font-size:13px;font-weight:500}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1}
+nav .cta{font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;background:var(--navy);color:var(--white);text-decoration:none}
+nav.dark .cta{background:var(--white);color:var(--navy)}
+@media(max-width:900px){nav .links{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 24px;border-radius:999px;font:700 16px var(--font);letter-spacing:-.01em;text-decoration:none;transition:transform .15s var(--ease),background .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn-o{background:var(--accent);color:var(--white);box-shadow:0 14px 34px -14px color-mix(in srgb,var(--accent) 75%,transparent)}
+.btn-line{border:1.5px solid currentColor}
+.btn-line:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.dark .btn-line:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.btn-text{padding:16px 6px;font-weight:600}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* gentle reveal: hidden only when JS runs and motion is allowed */
+.js:not(.rm) .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js:not(.rm) .rv.in{opacity:1;transform:none}
+
+/* ---------- 1. hero ---------- */
+.hero{min-height:100vh;min-height:100svh;padding:96px 0 56px;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:4vw;align-items:center}
+.h-name{font-weight:850;font-size:clamp(50px,6.8vw,110px);line-height:.92;letter-spacing:-.055em}
+.h-title{display:flex;align-items:center;gap:14px;margin:clamp(10px,1.8vh,16px) 0 clamp(18px,3.4vh,30px);font-weight:700;font-size:clamp(19px,1.8vw,27px);line-height:1.15;letter-spacing:-.02em}
+.h-title::before{content:"";width:clamp(26px,2.6vw,40px);height:3px;background:var(--navy);flex:none}
+.h-title .sep{color:var(--navy-mute);font-weight:500}
+.h-gbr{font-weight:820;font-size:clamp(36px,4.7vw,76px);line-height:.98;letter-spacing:-.05em;margin-bottom:clamp(12px,2.2vh,20px)}
+.h-gbr .d{color:var(--accent);font-weight:800;padding:0 .14em}
+.h-tag{font-weight:600;font-size:clamp(24px,2.05vw,30px);line-height:1.2;letter-spacing:-.02em;margin-bottom:clamp(14px,2.6vh,22px)}
+.hero .sub{max-width:50ch;margin-bottom:30px}
+.hero .sub b{color:var(--navy);font-weight:600}
+.h-acts{display:flex;flex-wrap:wrap;gap:12px 14px}
+.hero-fig .ph{overflow:hidden;aspect-ratio:1080/931;background:var(--tint)}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.js:not(.rm) .hero-copy{animation:rise 1s .1s var(--ease) both}
+.js:not(.rm) .hero-fig .ph{clip-path:inset(100% 0 0 0);animation:wipe 1.3s .25s var(--ease) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@media(max-width:900px){
+  .hero{padding-top:84px;align-items:flex-start}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-fig{max-width:420px}
+}
+
+/* ---------- 2. the funnel (signature, the only pinned scene) ---------- */
+.funnel .stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:80px 0 40px}
+.js:not(.rm) .funnel{height:330vh}
+.js:not(.rm) .funnel .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.f-grid{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:center;width:100%;height:100%}
+.f-copy .spec{margin-bottom:18px}
+.f-copy h2{margin-bottom:clamp(20px,4vh,40px)}
+.stages{border-top:1px solid var(--line-dark);margin-bottom:22px}
+.st{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 18px;padding:14px 0 16px;border-bottom:1px solid var(--line-dark);transition:opacity .5s}
+.st .spec{grid-column:1/-1;color:var(--on-navy)}
+.st b{font-weight:800;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.st .lbl{color:var(--on-navy);font-size:16px}
+.st .tr{grid-column:2;font-size:14.5px;font-weight:600;color:var(--white);font-variant-numeric:tabular-nums}
+.st .tr em{font-style:normal;color:var(--on-navy);font-weight:500}
+.st .meter{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--m,1) * 100%);background:var(--white)}
+.st:nth-child(3) .meter{background:var(--accent)}
+.js:not(.rm) .st{opacity:.32}
+.js:not(.rm) .st.on{opacity:1}
+.f-viz{position:relative;height:min(78vh,760px)}
+.f-viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.f-note{position:absolute;left:0;bottom:4%;max-width:32%;line-height:1.5;display:flex;align-items:center;gap:10px;color:var(--white);transition:opacity .6s,transform .6s var(--ease)}
+.f-note::before{content:"";width:28px;height:1.5px;background:var(--white)}
+.js:not(.rm) .f-note{opacity:0;transform:translateX(-12px)}
+.js:not(.rm) .f-note.on{opacity:1;transform:none}
+.f-static{display:none}
+html:not(.js) .f-viz canvas{display:none}
+html:not(.js) .f-static{display:block;position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:900px){
+  .funnel .stage{padding:76px 0 16px;align-items:flex-start}
+  .f-grid{grid-template-columns:1fr;gap:4px;align-content:start}
+  .f-viz{order:-1;height:33vh;height:33svh}
+  .f-copy .spec{margin-bottom:8px;font-size:10.5px}
+  .f-copy h2{font-size:clamp(30px,9vw,44px);margin-bottom:10px}
+  .st{padding:7px 0 8px;gap:0 12px}
+  .st b{font-size:26px}
+  .st .lbl{font-size:14px}
+  .st .tr{font-size:12.5px}
+  .stages{margin-bottom:8px}
+  .f-copy .fine{font-size:11.5px}
+  .f-note{display:none}
+}
+
+/* ---------- 3. generate · build · run (calm strip) ---------- */
+.b-head{display:grid;grid-template-columns:7fr 5fr;gap:4vw;align-items:end;margin-bottom:clamp(34px,6vh,60px)}
+.b-head .spec{margin-bottom:16px}
+.b-head .sub{max-width:40ch}
+.b-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3vw}
+.b-cols>li{border-top:1.5px solid var(--navy);padding-top:20px;display:flex;flex-direction:column}
+.b-n{display:flex;align-items:baseline;gap:12px;color:var(--accent);font-weight:800;font-size:clamp(24px,2.1vw,31px);line-height:1;letter-spacing:-.025em;margin-bottom:14px}
+.b-i{font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--navy-mute)}
+.b-cols h3{font-size:clamp(22px,2vw,29px);font-weight:750;letter-spacing:-.035em;line-height:1.06;margin-bottom:10px}
+.b-txt{color:var(--navy-mute);font-size:16.5px;margin-bottom:22px;max-width:40ch}
+.b-proof-l{font-size:11px;color:var(--navy-mute);margin:auto 0 10px;padding-top:2px}
+.b-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line-2);padding-top:12px;margin-bottom:10px}
+.b-stats dt{font-size:clamp(28px,2.6vw,40px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.b-stats dd{font-size:13px;line-height:1.3;color:var(--navy-mute);margin-top:6px}
+.b-proof{border-top:1px solid var(--line-2)}
+.b-proof li{font-size:15px;line-height:1.4;padding:10px 0;border-bottom:1px solid var(--line)}
+.b-proof b{font-weight:700}
+@media(max-width:900px){.b-head{grid-template-columns:1fr;gap:16px}.b-cols{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- 4. work: panels that clearly open ---------- */
+.w-head{display:grid;grid-template-columns:7fr 5fr;gap:4vw;align-items:end;margin-bottom:clamp(36px,6vh,64px)}
+.w-head .spec{margin-bottom:16px}
+.w-head .sub{max-width:40ch}
+.group{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--navy-mute)}
+.group::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-bottom:clamp(48px,8vh,80px)}
+.cards:last-child{margin-bottom:0}
+.cards>li{display:flex}
+.card{position:relative;flex:1;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--navy-deep) 50%,transparent);border-color:color-mix(in srgb,var(--navy) 42%,transparent)}
+.card:has(.card-main:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+.card-main{flex:1;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.card-main:focus-visible{outline:0}
+.card-main::after{content:"";position:absolute;inset:0;z-index:1}   /* the whole panel is the link */
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--tint);border-bottom:1px solid var(--line-2)}
+.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .thumb img,.card:hover .thumb svg{transform:scale(1.035)}
+.thumb.phone{background:linear-gradient(160deg,var(--tint),var(--tint-2))}
+.thumb.phone img{width:44%;height:88%;margin:6% auto 0;object-fit:cover;object-position:50% 55%;border-radius:14px 14px 0 0;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--navy-deep) 55%,transparent);transform-origin:50% 100%}
+.badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--navy);color:var(--white);
+  font:700 12.5px/1 var(--font);letter-spacing:.01em;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--navy-deep) 60%,transparent)}
+.badge svg{width:11px;height:11px;flex:none}
+.badge.status{background:var(--white);color:var(--navy)}
+.badge.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.card-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 26px 26px}
+.card-body .spec{color:var(--navy-mute);font-size:11px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-2px}
+.kind{font:700 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px;border:1px solid var(--line-2);color:var(--navy)}
+.kind.run{background:color-mix(in srgb,var(--navy) 7%,transparent)}
+.card h3{font-size:clamp(24px,2.2vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.05}
+.pr{font-size:16.5px;line-height:1.45;color:var(--navy-mute);max-width:52ch}
+.pr strong{color:var(--navy);font-weight:600}
+.key{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.key b{font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.key span{font-size:14px;line-height:1.35;color:var(--navy-mute);max-width:26ch}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:13px 20px;border-radius:999px;border:1.5px solid var(--navy);
+  font-weight:700;font-size:15px;letter-spacing:-.01em;transition:background .25s,color .25s,border-color .25s}
+.pill i{font-style:normal;display:inline-block;transition:transform .3s var(--ease)}
+.card-main:hover .pill,.card-main:focus-visible .pill{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.card-main:hover .pill i,.card-main:focus-visible .pill i{transform:translateX(5px)}
+.card-video{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:15px 26px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--navy) 3.5%,transparent);
+  font-weight:600;font-size:14.5px;text-decoration:none;transition:color .2s,background .2s}
+.card-video svg{width:10px;height:10px;flex:none}
+.card-video small{font-size:12.5px;font-weight:500;color:var(--navy-mute);margin-left:auto}
+.card-video:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.card-video:hover span{text-decoration:underline;text-underline-offset:3px}
+.card-video:focus-visible{outline-offset:-3px;border-radius:0 0 14px 14px}
+/* featured (new, no case study yet) */
+.card.feat .thumb{background:var(--navy-deep);border-bottom-color:var(--line-dark)}
+@media(max-width:900px){
+  .w-head{grid-template-columns:1fr;gap:16px}
+  .cards{grid-template-columns:1fr;gap:22px}
+  .card-body{padding:20px 20px 22px}
+  .card-video{padding:14px 20px}
+  .card-video small{display:none}
+  .pr{font-size:15.5px}
+}
+
+/* ---------- 6. experience: a simple timeline ---------- */
+.exp{border-top:1px solid var(--line)}
+.e-grid{display:grid;grid-template-columns:4fr 8fr;gap:4vw}
+.e-head .spec{margin-bottom:16px}
+.e-head .sub{margin-top:18px;max-width:28ch}
+.e-ind{margin-top:14px;max-width:34ch}
+.e-list{position:relative;padding-left:44px}
+.e-list::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line-2)}
+.e-row{position:relative;padding:0 0 clamp(34px,5.5vh,56px)}
+.e-row:last-child{padding-bottom:0}
+.e-row::before{content:"";position:absolute;left:-41px;top:7px;width:14px;height:14px;border:2px solid var(--navy);background:var(--white)}
+.e-row:first-child::before{background:var(--navy)}
+.e-row .when{color:var(--navy-mute);margin-bottom:8px}
+.e-row h3{font-size:clamp(24px,2.5vw,36px);font-weight:750;letter-spacing:-.035em;line-height:1.06;margin-bottom:6px}
+.e-row .at{display:block;font-size:clamp(17px,1.4vw,20px);font-weight:500;color:var(--navy-mute);letter-spacing:-.01em;margin-bottom:14px}
+.e-row ul li{position:relative;padding-left:20px;margin-bottom:6px;max-width:62ch}
+.e-row ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--navy)}
+@media(max-width:900px){.e-grid{grid-template-columns:1fr;gap:34px}.e-list{padding-left:34px}.e-row::before{left:-32px}.e-list::before{left:4px}.e-row ul li{font-size:16.5px}}
+
+/* ---------- 8. now ---------- */
+.now{padding:clamp(70px,11vh,120px) 0;border-top:1px solid var(--line)}
+.nw-grid{display:grid;grid-template-columns:4fr 8fr;gap:4vw;align-items:baseline}
+.nw-grid .spec{display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.stack{margin-top:22px;font-size:15px;color:var(--navy-mute);max-width:80ch}
+.stack b{color:var(--navy);font-weight:600}
+@media(max-width:900px){.nw-grid{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- 9. contact ---------- */
+.contact{padding:clamp(100px,16vh,180px) 0 40px}
+.contact .spec{margin-bottom:22px}
+.contact h2{max-width:13ch;margin-bottom:40px}
+.c-acts{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.c-acts .btn-line{color:var(--white)}
+.c-mail{margin-top:22px;font-size:15px;color:var(--on-navy);word-break:break-all}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(80px,14vh,140px);padding:22px 0 30px;border-top:1px solid var(--line-dark);font-size:13px;color:var(--on-navy)}
+footer a{text-decoration:none}
+
+/* ---------- contact popover (replaces bare mailto) ---------- */
+.nojs-mail{display:none}
+html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weight:600;word-break:break-all}
+.cpop{position:absolute;z-index:200;width:min(380px,calc(100vw - 24px));padding:22px 22px 18px;border-radius:16px;background:var(--white);color:var(--navy);
+  border:1px solid var(--line-2);box-shadow:0 30px 70px -24px color-mix(in srgb,var(--navy-deep) 55%,transparent),0 2px 8px color-mix(in srgb,var(--navy-deep) 8%,transparent);animation:pop .22s var(--ease)}
+.cpop[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cpop-h{color:var(--navy-mute);font-size:11px;margin-bottom:8px;padding-right:34px;line-height:1.4}
+.cpop-mail{font-weight:700;font-size:18px;letter-spacing:-.01em;word-break:break-all;margin-bottom:16px;user-select:all}
+.cpop-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.cpop-copy{font:700 15px var(--font);padding:11px 18px;border-radius:999px;border:0;background:var(--navy);color:var(--white);cursor:pointer;min-width:122px;transition:background .2s}
+.cpop-copy:hover{background:var(--navy-deep)}
+.cpop-copy.ok{background:var(--accent)}
+.cpop-li{font-weight:700;font-size:15px;text-decoration:none;padding:10px 4px}
+.cpop-li:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.cpop-app{font-size:13px;color:var(--navy-mute)}
+.cpop-app:hover{color:var(--navy)}
+.cpop-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--navy);font:400 24px/1 var(--font);cursor:pointer}
+.cpop-x:hover{background:color-mix(in srgb,var(--navy) 7%,transparent)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .card:hover,.card:focus-within{transform:none}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Johnson Taiwo</a>
+  <div class="links"><a href="#funnel">Results</a><a href="#work">Work</a><a href="#experience">Experience</a></div>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
 
-  <!-- ============================================================
-       NAV
-       ============================================================ -->
-  <header class="nav">
-    <div class="nav-content">
-      <a href="#top" class="nav-brand">Johnson Taiwo<span class="dot">.</span></a>
+<main id="main">
+<!-- 1. HERO -->
+<header class="hero gl" id="top">
+  <div class="wrap" style="width:100%">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="h-name">Johnson Taiwo<span class="o">.</span></h1>
+        <p class="h-title"><span>GTM Engineer <span class="sep" aria-hidden="true">·</span><span class="sr">,</span> RevOps</span></p>
+        <p class="h-gbr">Generate<span class="d" aria-hidden="true">·</span><span class="sr">,</span>Build<span class="d" aria-hidden="true">·</span><span class="sr">,</span>Run</p>
+        <p class="h-tag">Seller's brain. Builder's hands.</p>
+        <p class="sub">I came up in sales, carrying a number. Now I engineer the whole go-to-market system: the strategy and signals that find the right buyer, the outbound that books the meeting, and <b>the RevOps underneath</b> (CRM, routing, scoring, reporting) that keeps revenue running without anyone babysitting it.</p>
+        <div class="h-acts">
+          <a class="btn btn-o" href="#work">See the work <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-line js-contact" href="mailto:taiwojohnsonakinkunmi@gmail.com" data-title="Email me">Email me</a>
+        </div>
+        <p class="nojs-mail">Email: taiwojohnsonakinkunmi@gmail.com</p>
+      </div>
+      <figure class="hero-fig">
+        <div class="ph"><img src="assets/headshot.jpg" width="1080" height="931" alt="Johnson Taiwo smiling, black and white portrait"></div>
+      </figure>
+    </div>
+  </div>
+</header>
 
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
-          <li>
-            <a href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener" class="nav-cta">LinkedIn →</a>
-          </li>
+<!-- 2. THE FUNNEL (signature, the only pinned scene) -->
+<section class="funnel dark gl" id="funnel" aria-labelledby="funnel-h">
+  <div class="stage">
+    <div class="wrap f-grid">
+      <div class="f-copy">
+        <p class="spec mute">Aug to Oct 2026 · 10+ client programs</p>
+        <h2 class="big" id="funnel-h">143 meetings.<br>Top to bottom.</h2>
+        <ol class="stages">
+          <li class="st"><span class="spec">01 · Sent · targeting and signals</span><b class="num" data-to="568000">568,000</b><span class="lbl">emails sent across the programs I engineer</span><i class="meter"></i></li>
+          <li class="st"><span class="spec">02 · Interested · engineering</span><b class="num" data-to="507">507</b><span class="lbl">interested leads</span><span class="tr">92 → 170 → 245 a month <em>· 2.7×</em></span><i class="meter"></i></li>
+          <li class="st"><span class="spec">03 · Booked · RevOps and handoff</span><b class="num" data-to="143">143</b><span class="lbl">meetings booked</span><span class="tr">40 → 44 → 59 a month</span><i class="meter"></i></li>
+        </ol>
+        <p class="fine">Revenue Boost client outbound programs, Aug to Oct 2026.</p>
+      </div>
+      <div class="f-viz">
+        <canvas id="fcv" aria-hidden="true"></canvas>
+        <svg class="f-static" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"><path d="M28 40 H672 L462 290 V500 L392 660 H308 L238 500 V290 Z" style="fill:color-mix(in srgb,var(--white) 8%,transparent);stroke:color-mix(in srgb,var(--white) 30%,transparent)"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GENERATE · BUILD · RUN -->
+<section class="blend sec gl" id="blend" aria-labelledby="blend-h">
+  <div class="wrap">
+    <div class="b-head">
+      <div>
+        <p class="spec mute">Generate · Build · Run</p>
+        <h2 class="big" id="blend-h">I've carried quota. So I build to one.</h2>
+      </div>
+      <p class="sub">One person across the revenue system: the seller who knows what a meeting is worth, the engineer who builds the machine, and the RevOps that keeps it running.</p>
+    </div>
+    <ol class="b-cols">
+      <li class="rv">
+        <p class="b-n"><span class="b-i">01</span>Generate</p>
+        <h3>I came up generating revenue.</h3>
+        <p class="b-txt">I carried a number, so I know what a qualified meeting and a closed deal are worth. Everything I build starts there.</p>
+        <p class="spec b-proof-l">BDR stats · my sales career at Maruchicart</p>
+        <dl class="b-stats">
+          <div><dt>36%</dt><dd>of company revenue, personally generated</dd></div>
+          <div><dt>100%</dt><dd>client retention</dd></div>
+          <div><dt>80+</dt><dd>executive meetings</dd></div>
+        </dl>
+        <p class="fine">Feb 2025 to Jun 2026. Also 80% of new accounts acquired in 2025 and 77% year-on-year growth driven.</p>
+      </li>
+      <li class="rv">
+        <p class="b-n"><span class="b-i">02</span>Build</p>
+        <h3>GTM engineering.</h3>
+        <p class="b-txt">Targeting and signals, data and enrichment, outbound across email, LinkedIn and AI voice, the automations between them, and the landing pages buyers arrive on.</p>
+        <p class="spec b-proof-l">GTM engineer stats · Revenue Boost client programs</p>
+        <dl class="b-stats">
+          <div><dt>143</dt><dd>meetings booked, Aug to Oct 2026</dd></div>
+          <div><dt>2.7×</dt><dd>interested leads a month (92 → 245)</dd></div>
+          <div><dt>10+</dt><dd>B2B client programs engineered</dd></div>
+        </dl>
+        <p class="fine">Meetings a month up from 40 to 59. Plus an AI voice agent that dials, gets through and asks for the meeting.</p>
+      </li>
+      <li class="rv">
+        <p class="b-n"><span class="b-i">03</span>Run</p>
+        <h3>RevOps.</h3>
+        <p class="b-txt">CRM architecture and data health, lead scoring, routing and handoffs, lifecycle stages, reporting, QA and spend controls. Systems that keep working without me.</p>
+        <p class="spec b-proof-l">RevOps stats · systems I built</p>
+        <dl class="b-stats">
+          <div><dt>38%</dt><dd>CRM health in 7 days, up from 0</dd></div>
+          <div><dt>0</dt><dd>manual touches after setup</dd></div>
+          <div><dt>$0</dt><dd>budget for HubSpot lead routing</dd></div>
+        </dl>
+        <p class="fine">Scoring, routing and nurture as 4 n8n lanes. Plus a QA gate, spend controls and cost reporting.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. SELECTED WORK -->
+<section class="work sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="w-head">
+      <div>
+        <p class="spec mute">Selected work</p>
+        <h2 class="big" id="work-h">Built, shipped, measured.</h2>
+      </div>
+      <p class="sub">Every panel opens. Each is tagged Build (GTM engineering) or Run (RevOps). Five case studies come with a video walkthrough; the two newest are being written up, so ask me and I'll walk you through them.</p>
+    </div>
+
+    <h3 class="group spec" id="g-new">New · case studies in progress</h3>
+    <ol class="cards" aria-labelledby="g-new">
+      <li class="rv">
+        <article class="card feat">
+          <a class="card-main js-contact" href="mailto:taiwojohnsonakinkunmi@gmail.com?subject=Walkthrough%3A%20Outbound%20for%2010%2B%20B2B%20clients" data-title="Ask for a walkthrough: Outbound for 10+ B2B clients">
+            <div class="thumb">
+              <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a funnel from 568,000 emails sent to 507 interested leads to 143 meetings booked" font-family="Inter Tight, system-ui, sans-serif">
+                <rect width="640" height="400" style="fill:var(--navy-deep)"/>
+                <path d="M40 84 H400 L350 160 H90 Z" style="fill:color-mix(in srgb,var(--white) 14%,transparent)"/>
+                <path d="M100 172 H340 L290 248 H150 Z" style="fill:color-mix(in srgb,var(--white) 32%,transparent)"/>
+                <path d="M160 260 H280 L250 336 H190 Z" style="fill:var(--accent)"/>
+                <g style="fill:var(--white)">
+                  <text x="440" y="122" font-size="30" font-weight="800" letter-spacing="-1">568,000</text><text x="440" y="144" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">EMAILS SENT</text>
+                  <text x="440" y="210" font-size="30" font-weight="800" letter-spacing="-1">507</text><text x="440" y="232" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">INTERESTED LEADS</text>
+                  <text x="440" y="298" font-size="38" font-weight="800" letter-spacing="-1.5" style="fill:var(--accent)">143</text><text x="440" y="320" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS BOOKED</text>
+                </g>
+                <g stroke-dasharray="3 4" style="stroke:color-mix(in srgb,var(--white) 25%,transparent)"><path d="M404 114 H432"/><path d="M344 202 H432"/><path d="M284 290 H432"/></g>
+                <text x="40" y="374" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS A MONTH: 40 → 44 → 59</text>
+              </svg>
+              <span class="badge status">Case study in progress</span>
+            </div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span><span class="kind run">Run · RevOps</span></p>
+              <p class="spec">Targeting · Signals · Systems · QA</p>
+              <h3>Outbound for 10+ B2B clients</h3>
+              <p class="pr">Campaign decisions that need a system to run on <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>143 meetings and 507 interested leads in three months, across the client programs I engineer.</strong></p>
+              <p class="key"><b class="o">143</b><span>meetings booked, Aug to Oct 2026</span></p>
+              <span class="pill">Ask me for a walkthrough <i aria-hidden="true">→</i></span>
+              <span class="nojs-mail">Email: taiwojohnsonakinkunmi@gmail.com</span>
+            </div>
+          </a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card feat">
+          <a class="card-main js-contact" href="mailto:taiwojohnsonakinkunmi@gmail.com?subject=Walkthrough%3A%20AI%20Outbound%20Calling%20System" data-title="Ask for a walkthrough: AI Outbound Calling System">
+            <div class="thumb">
+              <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a voice waveform above a call flow from dial to phone menu, front desk, conversation and meeting ask" font-family="Inter Tight, system-ui, sans-serif">
+                <rect width="640" height="400" style="fill:var(--navy-deep)"/>
+                <g style="fill:color-mix(in srgb,var(--white) 75%,transparent)"><rect x="44" y="147" width="5" height="6" rx="2.5"/><rect x="56" y="146" width="5" height="8" rx="2.5"/><rect x="68" y="143" width="5" height="14" rx="2.5"/><rect x="80" y="146" width="5" height="9" rx="2.5"/><rect x="92" y="146" width="5" height="7" rx="2.5"/><rect x="104" y="142" width="5" height="16" rx="2.5"/><rect x="116" y="138" width="5" height="25" rx="2.5"/><rect x="128" y="145" width="5" height="10" rx="2.5"/><rect x="140" y="128" width="5" height="44" rx="2.5"/><rect x="152" y="122" width="5" height="55" rx="2.5"/><rect x="164" y="135" width="5" height="30" rx="2.5"/><rect x="176" y="136" width="5" height="28" rx="2.5"/><rect x="188" y="136" width="5" height="29" rx="2.5"/><rect x="200" y="140" width="5" height="19" rx="2.5"/><rect x="212" y="142" width="5" height="16" rx="2.5"/><rect x="224" y="124" width="5" height="53" rx="2.5"/><rect x="236" y="112" width="5" height="75" rx="2.5"/><rect x="248" y="128" width="5" height="43" rx="2.5"/><rect x="260" y="126" width="5" height="47" rx="2.5"/><rect x="272" y="116" width="5" height="67" rx="2.5"/><rect x="284" y="130" width="5" height="41" rx="2.5"/><rect x="296" y="141" width="5" height="18" rx="2.5"/><rect x="308" y="133" width="5" height="34" rx="2.5"/><rect x="320" y="120" width="5" height="59" rx="2.5"/><rect x="332" y="130" width="5" height="41" rx="2.5"/><rect x="344" y="124" width="5" height="51" rx="2.5"/><rect x="356" y="108" width="5" height="84" rx="2.5"/><rect x="368" y="120" width="5" height="59" rx="2.5"/><rect x="380" y="140" width="5" height="20" rx="2.5"/><rect x="392" y="135" width="5" height="30" rx="2.5"/><rect x="404" y="139" width="5" height="22" rx="2.5"/><rect x="416" y="137" width="5" height="26" rx="2.5"/><rect x="428" y="132" width="5" height="37" rx="2.5"/><rect x="440" y="118" width="5" height="65" rx="2.5"/><rect x="452" y="124" width="5" height="52" rx="2.5"/><rect x="464" y="142" width="5" height="16" rx="2.5"/><rect x="476" y="130" width="5" height="40" rx="2.5"/><rect x="488" y="136" width="5" height="28" rx="2.5"/><rect x="500" y="144" width="5" height="11" rx="2.5"/><rect x="512" y="143" width="5" height="14" rx="2.5"/><rect x="524" y="137" width="5" height="26" rx="2.5"/><rect x="536" y="139" width="5" height="22" rx="2.5"/><rect x="548" y="146" width="5" height="7" rx="2.5"/><rect x="560" y="142" width="5" height="16" rx="2.5"/><rect x="572" y="146" width="5" height="9" rx="2.5"/><rect x="584" y="147" width="5" height="6" rx="2.5"/></g>
+                <path d="M70 270 H570" stroke-width="2" style="stroke:color-mix(in srgb,var(--white) 30%,transparent)"/>
+                <g stroke-width="2" style="fill:var(--navy-deep);stroke:var(--white)"><circle cx="70" cy="270" r="9"/><circle cx="195" cy="270" r="9"/><circle cx="320" cy="270" r="9"/><circle cx="445" cy="270" r="9"/></g>
+                <circle cx="570" cy="270" r="11" style="fill:var(--accent)"/>
+                <g font-size="13" letter-spacing="1.2" text-anchor="middle" style="fill:var(--on-navy)"><text x="70" y="304">DIAL</text><text x="195" y="304">PHONE MENU</text><text x="320" y="304">FRONT DESK</text><text x="445" y="304">CONVERSATION</text><text x="570" y="304" font-weight="700" style="fill:var(--white)">MEETING ASK</text></g>
+                <text x="40" y="374" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">VAPI · TWILIO · N8N · SUPABASE</text>
+              </svg>
+              <span class="badge status">Case study in progress</span>
+            </div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span><span class="kind run">Run · RevOps</span></p>
+              <p class="spec">AI voice agent · Vapi · Twilio · n8n · Supabase</p>
+              <h3>AI Outbound Calling System</h3>
+              <p class="pr">Phone menus and front desks stop most outbound calls <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>a voice agent that dials, gets through, holds the conversation and asks for the meeting.</strong></p>
+              <p class="key"><b>61</b><span>node n8n canvas, with a nightly learning loop</span></p>
+              <span class="pill">Ask me for a walkthrough <i aria-hidden="true">→</i></span>
+              <span class="nojs-mail">Email: taiwojohnsonakinkunmi@gmail.com</span>
+            </div>
+          </a>
+        </article>
+      </li>
+    </ol>
+
+    <h3 class="group spec" id="g-cs">Case studies and open source</h3>
+    <ol class="cards" aria-labelledby="g-cs">
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="case-study-self-healing-crm.html">
+            <div class="thumb"><img src="assets/self-healing-1.jpg" width="1320" height="626" loading="lazy" alt="Screenshot: the Self-Healing CRM's two n8n workflows on one canvas, enrichment above and the weekly report below"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Video walkthrough</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind run">Run · RevOps</span></p>
+              <p class="spec">n8n · HubSpot · Enrichment</p>
+              <h3>Self-Healing CRM</h3>
+              <p class="pr">CRM data decays and nobody notices <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>two n8n workflows that enrich, grade and report on HubSpot with zero manual touches.</strong></p>
+              <p class="key"><b>0 → 38%</b><span>CRM health in 7 days</span></p>
+              <span class="pill">View case study <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="card-video" href="https://drive.google.com/file/d/1KTal4x38TcYN_hFWIPT-aafIMnqElrkI/view" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg><span>Watch the video</span><span class="sr"> for Self-Healing CRM (opens Google Drive in a new tab)</span><small aria-hidden="true">Google Drive ↗</small></a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="case-study-full-revops.html">
+            <div class="thumb"><img src="assets/full-revops-1.jpg" width="1211" height="605" loading="lazy" alt="Screenshot: the Full RevOps GTM System in n8n, four lanes for new leads, call memos, bookings and closed-won deals"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Video walkthrough</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind run">Run · RevOps</span></p>
+              <p class="spec">n8n · HubSpot · Cal.com · Notion · Slack</p>
+              <h3>Full RevOps GTM System</h3>
+              <p class="pr">Handoffs lost between disconnected tools <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>one n8n engine wiring HubSpot, Cal.com, Notion and Slack into a single full-cycle pipeline.</strong></p>
+              <p class="key"><b>~4 hrs</b><span>to build and ship it live</span></p>
+              <span class="pill">View case study <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="card-video" href="https://drive.google.com/file/d/1hQZXA3smU4Z4e5oqXcO7YHexpQE9F-yC/view" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg><span>Watch the video</span><span class="sr"> for Full RevOps GTM System (opens Google Drive in a new tab)</span><small aria-hidden="true">Google Drive ↗</small></a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="https://github.com/johnson-taiwo/universal-store-locator-cli" target="_blank" rel="noopener">
+            <div class="thumb">
+              <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a terminal running the store locator sweep, 11 adapters, 547 cells, 0 failures" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+                <rect width="640" height="400" style="fill:var(--tint)"/>
+                <rect x="60" y="70" width="520" height="280" rx="12" style="fill:var(--navy)"/>
+                <rect x="60" y="70" width="520" height="34" rx="12" style="fill:var(--navy-deep)"/><rect x="60" y="92" width="520" height="12" style="fill:var(--navy-deep)"/>
+                <g style="fill:color-mix(in srgb,var(--white) 35%,transparent)"><circle cx="82" cy="87" r="5"/><circle cx="100" cy="87" r="5"/><circle cx="118" cy="87" r="5"/></g>
+                <g font-size="17" style="fill:var(--white)">
+                  <text x="86" y="148"><tspan style="fill:var(--on-navy)">$</tspan> locator sweep --all</text>
+                  <text x="86" y="190" style="fill:var(--on-navy)">✓ adapters loaded ........ 11</text>
+                  <text x="86" y="224" style="fill:var(--on-navy)">✓ cells swept ........... 547</text>
+                  <text x="86" y="258">✓ failures ................ <tspan font-weight="700" style="fill:var(--accent)">0</tspan></text>
+                  <text x="86" y="304" style="fill:var(--on-navy)">$ <tspan style="fill:var(--white)">▍</tspan></text>
+                </g>
+              </svg>
+              <span class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z" style="fill:var(--white)"/></svg>Open source · GitHub</span>
+            </div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span></p>
+              <p class="spec">Python · CLI · 11 adapters</p>
+              <h3>Universal Store Locator CLI</h3>
+              <p class="pr">Every retailer's store locator works differently <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>one open-source CLI with 11 adapters that sweeps them all.</strong></p>
+              <p class="key"><b>547 / 0</b><span>cells swept, failures</span></p>
+              <span class="pill">View the code on GitHub <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="design-sampler/index.html">
+            <div class="thumb"><img src="assets/design-sampler.jpg" width="1366" height="712" loading="lazy" alt="The opening screen of a one-page sampler of web design directions"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Interactive design sampler</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span></p>
+              <p class="spec">Web design · Motion · Front end</p>
+              <h3>Landing pages for outbound</h3>
+              <p class="pr">Outbound sends buyers somewhere <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>I design and build the pages they land on: one idea per screen, scroll-driven motion, built to turn a click into a meeting.</strong> Client builds are under NDA; walkthrough on request.</p>
+              <p class="key"><b>Live</b><span>scroll through the design range</span></p>
+              <span class="pill">Explore the designs <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="case-study-yc-outbound.html">
+            <div class="thumb"><img src="assets/yc-outbound-1.jpg" width="1366" height="712" loading="lazy" alt="Screenshot: Claude Code building the YC founder scraper, with the run log working through 335 companies"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Video walkthrough</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span></p>
+              <p class="spec">Clay · Python · Instantly</p>
+              <h3>YC Founder Outbound</h3>
+              <p class="pr">Generic outbound to founders <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>648 records deduped to 335 companies, 267 enriched for funding, 3 emails per founder, pushed to Instantly with no manual steps.</strong></p>
+              <p class="key"><b>648 → 335</b><span>founder records to companies</span></p>
+              <span class="pill">View case study <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="card-video" href="https://drive.google.com/file/d/1CtfS27O6D5uq6G0Y7QqMMbCIchWut1ct/view" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg><span>Watch the video</span><span class="sr"> for YC Founder Outbound (opens Google Drive in a new tab)</span><small aria-hidden="true">Google Drive ↗</small></a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="case-study-sdr-crm.html">
+            <div class="thumb phone"><img src="assets/sdr-crm-1.jpg" width="614" height="1400" loading="lazy" alt="Screenshot: the SDR CRM on a phone, showing a lead with an automatic summary of the last call and the next step"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Video walkthrough</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind run">Run · RevOps</span></p>
+              <p class="spec">Claude Code · Google Sheets · Voice logging</p>
+              <h3>SDR CRM</h3>
+              <p class="pr">Logging calls breaks a rep's flow <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>a voice-logged CRM, built in one day.</strong></p>
+              <p class="key"><b>$65/mo</b><span>instead of $750 a month</span></p>
+              <span class="pill">View case study <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="card-video" href="https://drive.google.com/file/d/1zBq5VXlhw8HsUDsBO5QnxR9eF4Ehwx1V/view" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg><span>Watch the video</span><span class="sr"> for SDR CRM (opens Google Drive in a new tab)</span><small aria-hidden="true">Google Drive ↗</small></a>
+        </article>
+      </li>
+      <li class="rv">
+        <article class="card">
+          <a class="card-main" href="case-study-cro-agency-gtm.html">
+            <div class="thumb"><img src="assets/cro-agency-1.jpg" width="1118" height="554" loading="lazy" alt="Screenshot: the Clay workbook for the CRO agency, from source tables down to three tiered output tables"><span class="badge"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" style="fill:var(--accent)"/></svg>Video walkthrough</span></div>
+            <div class="card-body">
+              <p class="kinds"><span class="kind">Build</span></p>
+              <p class="spec">Clay · Claygent · BuiltWith</p>
+              <h3>GTM System for a CRO Agency</h3>
+              <p class="pr">A raw list with no sense of who can afford the service <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>Clay research and outreach scored against the buying signal, delivered as tiered, send-ready batches.</strong></p>
+              <p class="key"><b>8</b><span>enrichment fields from a single Claygent prompt</span></p>
+              <span class="pill">View case study <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="card-video" href="https://drive.google.com/file/d/1QroCIMkfWaCNZrCncYKMoqCNhvfH6nS9/view" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg><span>Watch the video</span><span class="sr"> for GTM System for a CRO Agency (opens Google Drive in a new tab)</span><small aria-hidden="true">Google Drive ↗</small></a>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. EXPERIENCE -->
+<section class="exp sec" id="experience" aria-labelledby="exp-h">
+  <div class="wrap e-grid">
+    <div class="e-head">
+      <p class="spec mute">Experience · newest first</p>
+      <h2 class="big" id="exp-h">Where I build.</h2>
+      <p class="sub">GTM engineering and consulting today, built on a career in B2B sales.</p>
+      <p class="fine e-ind">15+ industries across sales and GTM, from healthcare and fintech to construction and legal.</p>
+    </div>
+    <ol class="e-list">
+      <li class="e-row rv">
+        <p class="spec when">Aug 2026 to present</p>
+        <h3>GTM Engineer</h3><span class="at">Revenue Boost, B2B outbound agency</span>
+        <ul>
+          <li>Engineer and run the systems behind outbound programs for 10+ B2B clients: data and enrichment, signal-based targeting, verification and mail-provider routing, campaign builds, QA and spend control.</li>
+          <li>Work with the strategy team to turn ICP and campaign decisions into running programs.</li>
+          <li>143 meetings booked and 507 interested leads across the client programs I engineer in the first three months; meetings per month up from 40 to 59.</li>
+          <li>Designed signal-based targeting systems from scratch: new commercial building permits, storm events, court filings, event attendees.</li>
+          <li><b>RevOps:</b> built the operating system the agency's builds run on: a pre-send QA gate, mail-provider routing, credit-spend controls, a per-client cost report for leadership and weekly build runbooks.</li>
         </ul>
-      </nav>
+      </li>
+      <li class="e-row rv">
+        <p class="spec when">Jul 2026 to present</p>
+        <h3>GTM Consultant</h3><span class="at">Clinical AI startup, working directly with the founder</span>
+        <ul>
+          <li>Own GTM end to end, from strategy to systems.</li>
+          <li><b>Strategy:</b> mapped the market and buying committees across several motions (hospital throughput, specialty practices, insurers). Shaped an artifact-led offer, so the first ask costs the buyer nothing. Wrote the outbound, distribution and risk-backed playbooks.</li>
+          <li><b>Market data:</b> national TAM built from free public data. 18,856 neurologists narrowed to 238 independent groups; a 16-specialty ICP of 7,402 qualified practices.</li>
+          <li><b>Outbound engine:</b> multichannel. Dedicated sending infrastructure (diagnosed and fixed a delivery failure: 0 of 17 → 13 of 14 delivered), LinkedIn campaigns, and an automated AI outbound calling system.</li>
+          <li><b>AI calling system:</b> a voice agent on Vapi and Twilio, orchestrated in n8n (61-node canvas), with a Supabase context and record bank and a nightly learning loop. It dials on a schedule, navigates phone menus and front desks, holds real conversations and asks for the meeting. Weeks of testing got it there.</li>
+          <li><b>RevOps layer for the caller:</b> spend caps, a kill switch, alerts and a run meter, so it runs safely without a babysitter.</li>
+          <li>Also built <b>Sales Buddy</b>, a live sales-call assistant that matches what a prospect says to approved responses in real time and uses Claude for new moments.</li>
+        </ul>
+      </li>
+      <li class="e-row rv">
+        <p class="spec when">Dec 2025 to Jun 2026</p>
+        <h3>GTM Engineer (contract)</h3><span class="at">Brickfort</span>
+        <ul><li>Built an acquisition-target sourcing system for a UK roll-up (Python, SQLite, Companies House, n8n outreach) and a self-healing CRM.</li></ul>
+      </li>
+      <li class="e-row rv">
+        <p class="spec when">Feb 2025 to Jun 2026</p>
+        <h3>BDR Lead / Commercial Executive</h3><span class="at">Maruchicart</span>
+        <ul><li>Contributed to commercial and outbound strategy as BDR lead.</li><li>BDR stats: 36% of company revenue, 80% of new accounts in 2025, 77% YoY growth, 100% client retention, 80+ executive meetings.</li></ul>
+      </li>
+      <li class="e-row rv">
+        <p class="spec when">Earlier</p>
+        <h3>B2B sales</h3><span class="at">Before Maruchicart</span>
+        <ul><li>Full-cycle B2B sales across finance, fintech, cybersecurity, edtech and more.</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
 
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+<!-- 8. NOW -->
+<section class="now" id="now" aria-labelledby="now-h">
+  <div class="wrap nw-grid">
+    <p class="spec" id="now-h"><i class="dot" aria-hidden="true"></i>Now · November 2026</p>
+    <div>
+      <p class="title">Engineering outbound for 10+ B2B clients and an AI calling system for a healthcare startup. Writing up what I learn each week on LinkedIn.</p>
+      <p class="stack"><b>Stack:</b> Clay, Claude Code, n8n, Vapi, Twilio, Supabase, Instantly, HeyReach, HubSpot, Python, Playwright, AI Ark, Prospeo, MillionVerifier, BounceBan, Next.js.</p>
     </div>
+  </div>
+</section>
 
-    <!-- Mobile menu overlay -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-      <ul class="mobile-nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener" class="gold">LinkedIn →</a></li>
-      </ul>
+<!-- 9. CONTACT -->
+<section class="contact dark gl" id="contact" aria-labelledby="contact-h">
+  <div class="wrap" style="width:100%">
+    <p class="spec mute">Contact</p>
+    <h2 class="mega" id="contact-h">Let's talk revenue systems.</h2>
+    <div class="c-acts">
+      <a class="btn btn-o js-contact" href="mailto:taiwojohnsonakinkunmi@gmail.com" data-title="Email me">Email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-text" href="https://github.com/johnson-taiwo" target="_blank" rel="noopener">GitHub <span class="ar" aria-hidden="true">→</span></a>
     </div>
-  </header>
+    <p class="c-mail">taiwojohnsonakinkunmi@gmail.com</p>
+    <footer><span>© 2026 Johnson Taiwo · Designed and built by me</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</section>
+</main>
 
-  <!-- ============================================================
-       HERO
-       ============================================================ -->
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="hero-eyebrow">
-            <span class="available-dot"></span>
-            <span>Open to full-time roles</span>
-          </div>
+<div class="cpop" id="cpop" role="dialog" aria-labelledby="cpop-h" hidden>
+  <button type="button" class="cpop-x" aria-label="Close">×</button>
+  <p class="spec cpop-h" id="cpop-h">Email me</p>
+  <p class="cpop-mail" id="cpop-mail">taiwojohnsonakinkunmi@gmail.com</p>
+  <div class="cpop-acts">
+    <button type="button" class="cpop-copy" id="cpop-copy">Copy email</button>
+    <a class="cpop-li" href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener">Message me on LinkedIn <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
+  </div>
+  <a class="cpop-app" id="cpop-app" href="mailto:taiwojohnsonakinkunmi@gmail.com">Or open your mail app</a>
+  <p class="sr" id="cpop-status" role="status" aria-live="polite"></p>
+</div>
 
-          <h1 class="editorial-headline">
-            GTM Engineer<br>
-            With a <span class="gold-accent">Seller's Brain</span><br>
-            and a <span class="gold-accent">Builder's Hands</span>
-          </h1>
+<script>
+(() => {
+  const html = document.documentElement;
+  const motion = !html.classList.contains('rm');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
+  const fmt = n => Math.round(n).toLocaleString('en-US');
 
-          <p class="intro-text">
-            Carried quota. Ran discovery. Closed deals. Now I build the GTM infrastructure that makes those conversations possible at scale, not in theory, in production.
-          </p>
+  /* gentle reveal on view */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 
-          <div class="tool-badges">
-            <span class="tool-badge">Clay</span>
-            <span class="tool-badge">Apollo</span>
-            <span class="tool-badge">n8n</span>
-            <span class="tool-badge">Claude Code</span>
-            <span class="tool-badge">MCP</span>
-            <span class="tool-badge">Python</span>
-            <span class="tool-badge">Instantly</span>
-            <span class="tool-badge">HubSpot</span>
-            <span class="tool-badge">Gemini</span>
-            <span class="tool-badge">Playwright</span>
-            <span class="tool-badge">Next.js</span>
-            <span class="tool-badge">React Native</span>
-          </div>
+  /* nav colour over navy sections */
+  const nav = document.getElementById('nav');
+  const darkZones = [...document.querySelectorAll('section.dark')];
 
-          <div class="hero-cta-row">
-            <a href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener" class="btn-primary">
-              Let's Talk →
-            </a>
-            <a href="#work" class="btn-ghost">See the Work</a>
-          </div>
-        </div>
+  /* ---------- the funnel: the one scroll scene ---------- */
+  const funnel = document.getElementById('funnel'), cv = document.getElementById('fcv'), ctx = cv.getContext('2d');
+  const stages = [...funnel.querySelectorAll('.st')], nums = stages.map(s => s.querySelector('.num')), note = document.getElementById('fnote');
+  let W = 0, H = 0, running = false, last = 0, visible = false;
+  const G1 = .40, G2 = .70, KEEP1 = .13, KEEP2 = .045;
+  const profile = [[0, .47], [G1, .17], [G2, .065], [1, .045]];   // half-width as a share of canvas width
+  const finalHW = t => { for (let i = 1; i < profile.length; i++) { const [t0, a] = profile[i - 1], [t1, b] = profile[i]; if (t <= t1) return a + (b - a) * ((t - t0) / (t1 - t0)); } return profile[3][1]; };
+  const st = { n: 0, a1: 0, a2: 0 };
+  /* palette for the canvas, read from the CSS custom properties in :root */
+  const C = (() => { const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+    const get = n => { probe.style.color = `var(${n})`; const c = getComputedStyle(probe).color; let v = (c.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+      if (/^color\(/.test(c)) v = v.map(x => Math.round(x * 255)); return v.join(','); };
+    const o = { w: get('--white'), a: get('--accent'), on: get('--on-navy') }; probe.remove(); return o; })();
+  function stateFrom(p) { st.n = ease(clamp((p - .03) / .22, 0, 1)); st.a1 = clamp((p - .26) / .1, 0, 1); st.a2 = clamp((p - .5) / .1, 0, 1); }
+  const hw = t => (.47 + (finalHW(clamp(t, 0, 1)) - .47) * st.n) * W;
+  const N = innerWidth < 760 ? 560 : 1150;
+  const P = Array.from({ length: N }, () => ({}));
+  const spawn = (q, first) => { q.u = Math.random() * 2 - 1; q.t = first ? Math.random() : -Math.random() * .12; q.v = .1 + Math.random() * .07; q.r = Math.random(); q.d = 0; q.dx = 0; q.ph = Math.random() * 6.28; q.s = 1.2 + Math.random() * 1.4; };
+  P.forEach(q => spawn(q, true));
+  function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const yT = () => H * .07, yB = () => H * .95, yAt = t => yT() + t * (yB() - yT());
+  function step(dt) {
+    const keep1 = 1 - (1 - KEEP1) * st.a1, keep2 = 1 - (1 - KEEP2) * st.a2;
+    for (const q of P) {
+      if (q.d > 0) { q.d += dt * 1.5; q.dx += (q.u < 0 ? -1 : 1) * dt * (40 + q.s * 20); q.t += q.v * dt * .35; if (q.d >= 1) spawn(q); continue; }
+      const t0 = q.t; q.t += q.v * dt * (1 + q.t * .5);
+      if (t0 < G1 && q.t >= G1 && q.r > keep1) q.d = .001;
+      else if (t0 < G2 && q.t >= G2 && q.r > keep2) q.d = .001;
+      if (q.t > 1.02) spawn(q);
+    }
+  }
+  function draw(time) {
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2;
+    ctx.strokeStyle = `rgba(${C.w},.28)`; ctx.lineWidth = 1.2;
+    for (const side of [-1, 1]) { ctx.beginPath(); for (let i = 0; i <= 40; i++) { const t = i / 40, x = cx + side * (hw(t) + 6), y = yAt(t); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+    const gate = (t, a, label) => { if (a <= 0) return; const y = yAt(t), w = hw(t) + 6; ctx.globalAlpha = a; ctx.setLineDash([4, 5]); ctx.strokeStyle = `rgba(${C.w},.55)`; ctx.beginPath(); ctx.moveTo(cx - w - 20, y); ctx.lineTo(cx + w + 20, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = `rgb(${C.on})`; ctx.font = '600 11px "Inter Tight", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(label, cx + w + 28, y + 4); ctx.globalAlpha = 1; };
+    ctx.font = '600 11px "Inter Tight", sans-serif'; ctx.fillStyle = `rgb(${C.on})`; ctx.textAlign = 'center';
+    ctx.fillText('SENT', cx, yT() - 12);
+    gate(G1, st.a1, W < 500 ? '507' : 'INTERESTED · 507');
+    gate(G2, st.a2, W < 500 ? '143' : 'MEETINGS · 143');
+    for (const q of P) {
+      if (q.t < 0) continue;
+      const t = Math.min(q.t, 1.02), y = yAt(t), x = cx + q.u * hw(t) * .97 + Math.sin(time * .0015 + q.ph) * 1.5 + q.dx;
+      let a, c;
+      if (q.d > 0) { a = .6 * (1 - q.d); c = C.w; }
+      else if (t >= G2 && st.a2 > .5 && q.r <= KEEP2) { a = 1; c = C.a; }
+      else if (t >= G1 && st.a1 > .5) { a = .95; c = C.w; }
+      else { a = .5; c = C.w; }
+      const s = c === C.a ? q.s * 1.5 + .6 : q.s;
+      ctx.fillStyle = `rgba(${c},${a})`; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  }
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    step(dt); draw(now);
+    if (visible) requestAnimationFrame(loop); else running = false;
+  }
+  function staticFrame() { stateFrom(1); for (let i = 0; i < 360; i++) step(1 / 30); draw(0); }
+  size();
+  if (motion) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }).observe(funnel);
+  } else staticFrame();
+  addEventListener('resize', () => { size(); if (!motion) staticFrame(); });
 
-        <div class="hero-portrait">
-          <img src="assets/headshot.jpg" alt="Johnson Taiwo headshot" loading="eager">
-        </div>
-      </div>
-    </div>
-  </section>
+  function funnelFrame() {
+    const p = progress(funnel); stateFrom(p);
+    const f = [ease(clamp(p / .24, 0, 1)), ease(clamp((p - .26) / .2, 0, 1)), ease(clamp((p - .5) / .18, 0, 1))];
+    nums.forEach((n, i) => { n.textContent = fmt(f[i] * +n.dataset.to); stages[i].classList.toggle('on', f[i] > 0 || i === 0); stages[i].style.setProperty('--m', f[i]); });
+    if (note) note.classList.toggle('on', p > .74);
+  }
 
-  <!-- ============================================================
-       WORK
-       ============================================================ -->
-  <section class="section section--cream-2" id="work">
-    <div class="container">
-      <div class="section-label reveal-up">Selected Work</div>
+  function frame() {
+    const onDark = darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= 28 && r.bottom >= 28; });
+    nav.classList.toggle('dark', onDark);
+    if (motion) funnelFrame();
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
 
-      <div class="work-intro reveal-up">
-        <h2>Five GTM systems built end to end.</h2>
-        <p>Each one ships against the same constraint: the founder or operator can't be in every conversation, but every conversation has to feel like they were. These are the systems that make that possible.</p>
-      </div>
-
-      <div class="project-list">
-
-        <!-- Project 1 -->
-        <article class="project-card reveal-up">
-          <div class="project-thumb">
-            <img src="assets/project-self-healing-thumb.svg" alt="Self-Healing CRM project thumbnail">
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="project-tag">RevOps Engineering</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">n8n MCP</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Data Enrichment</span>
-            </div>
-            <h3 class="project-title">Self-Healing CRM</h3>
-            <p class="project-desc">
-              CRM data decays 30% a year. So I built the system that knows it's decaying, two n8n workflows that enrich, grade and report on a HubSpot database with zero manual touches after setup. Live: 0 → 38% CRM health in 7 days.
-            </p>
-            <div class="project-tools">
-              <span class="project-tool-pill">n8n</span>
-              <span class="project-tool-pill">n8n MCP</span>
-              <span class="project-tool-pill">Claude Code</span>
-              <span class="project-tool-pill">HubSpot</span>
-              <span class="project-tool-pill">Prospeo</span>
-              <span class="project-tool-pill">People Data Labs</span>
-              <span class="project-tool-pill">Gemini</span>
-              <span class="project-tool-pill">Slack</span>
-              <span class="project-tool-pill">Looker Studio</span>
-              <span class="project-tool-pill">Google Sheets API</span>
-            </div>
-            <a href="case-study-self-healing-crm.html" class="project-link">View Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card reveal-up">
-          <div class="project-thumb">
-            <img src="assets/project-full-revops-thumb.svg" alt="Full RevOps GTM System project thumbnail">
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="project-tag">RevOps Engineering</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">n8n MCP</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Systems Integration</span>
-            </div>
-            <h3 class="project-title">Full RevOps GTM System</h3>
-            <p class="project-desc">
-              One n8n engine wiring a disjointed revenue stack, my YC Outbound and SDR CRM builds plus HubSpot, Cal.com, Notion and Slack, into a single full-cycle pipeline. Built, debugged and shipped live in ~4 hours via an n8n MCP.
-            </p>
-            <div class="project-tools">
-              <span class="project-tool-pill">n8n</span>
-              <span class="project-tool-pill">n8n MCP</span>
-              <span class="project-tool-pill">Claude Code</span>
-              <span class="project-tool-pill">HubSpot</span>
-              <span class="project-tool-pill">Gemini</span>
-              <span class="project-tool-pill">Tally</span>
-              <span class="project-tool-pill">Cal.com</span>
-              <span class="project-tool-pill">Notion</span>
-              <span class="project-tool-pill">Slack</span>
-              <span class="project-tool-pill">Google Sheets API</span>
-            </div>
-            <a href="case-study-full-revops.html" class="project-link">View Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-card reveal-up">
-          <div class="project-thumb">
-            <img src="assets/project-yc-outbound-thumb.svg" alt="YC Outbound project thumbnail">
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="project-tag">GTM Engineering</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Clay</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Python</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Instantly</span>
-            </div>
-            <h3 class="project-title">YC Founder Outbound System</h3>
-            <p class="project-desc">
-              648 YC founders sourced. 267 companies enriched across funding stage, hiring signals, and competitor data. 3 commercially grounded emails per founder. Automated push to Instantly, 0 manual steps.
-            </p>
-            <div class="project-tools">
-              <span class="project-tool-pill">Claude Code</span>
-              <span class="project-tool-pill">Python</span>
-              <span class="project-tool-pill">Playwright</span>
-              <span class="project-tool-pill">Clay</span>
-              <span class="project-tool-pill">Instantly</span>
-              <span class="project-tool-pill">Anthropic API</span>
-              <span class="project-tool-pill">Apify</span>
-            </div>
-            <a href="case-study-yc-outbound.html" class="project-link">View Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-card reveal-up">
-          <div class="project-thumb">
-            <img src="assets/project-sdr-crm-thumb.svg" alt="SDR CRM project thumbnail">
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="project-tag">RevOps Engineering</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Claude Code</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Google Sheets</span>
-            </div>
-            <h3 class="project-title">SDR CRM, RevOps Build</h3>
-            <p class="project-desc">
-              Logging calls always broke my flow. So I built a CRM that does it for me, in one day, for $65 a month instead of $750.
-            </p>
-            <div class="project-tools">
-              <span class="project-tool-pill">Claude Code</span>
-              <span class="project-tool-pill">Node.js</span>
-              <span class="project-tool-pill">Next.js</span>
-              <span class="project-tool-pill">React Native</span>
-              <span class="project-tool-pill">Google Sheets API</span>
-              <span class="project-tool-pill">Deepgram</span>
-              <span class="project-tool-pill">Gemini</span>
-            </div>
-            <a href="case-study-sdr-crm.html" class="project-link">View Case Study →</a>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="project-card reveal-up">
-          <div class="project-thumb">
-            <img src="assets/project-cro-agency-thumb.svg" alt="CRO Agency GTM project thumbnail">
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="project-tag">Clay</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">GTM Engineering</span>
-              <span class="project-tag-divider">/</span>
-              <span class="project-tag">Commercial Qualification</span>
-            </div>
-            <h3 class="project-title">GTM System for CRO Agency</h3>
-            <p class="project-desc">
-              Built a full-stack GTM research and outreach system in Clay, from raw list to personalised, tiered, send-ready output.
-            </p>
-            <div class="project-tools">
-              <span class="project-tool-pill">Clay</span>
-              <span class="project-tool-pill">BuiltWith</span>
-              <span class="project-tool-pill">ClayGent</span>
-              <span class="project-tool-pill">Google Sheets</span>
-            </div>
-            <a href="case-study-cro-agency-gtm.html" class="project-link">View Case Study →</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ABOUT
-       ============================================================ -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-label reveal-up">About</div>
-
-      <div class="about-grid">
-        <div class="about-portrait reveal-up">
-          <img src="assets/about_portrait.jpg" alt="Johnson Taiwo portrait">
-        </div>
-
-        <div class="about-body reveal-up">
-          <h2>I came up in sales. Then I started building the systems sales actually needs.</h2>
-
-          <p>
-            I spent years in full-cycle B2B sales. Sourcing, running discovery, handling objections, closing. I know what an SDR and AE's day actually looks like. I know the moment in a demo or meeting when conversion either lands or slips.
-          </p>
-
-          <p>
-            That experience is the part most GTM tools are missing. Most are built by engineers who have never sat on a call. The output is technically correct and commercially useless. Generic personalisation, dashboards no one opens, qualification that wastes credits before it filters anything.
-          </p>
-
-          <p>
-            So I learned to build. Clay, Python, Playwright, n8n, Claude Code, React Native, Next.js. Now I ship GTM systems where the engineering reflects how deals actually move, not how a vendor says they should.
-          </p>
-
-          <p>
-            That's the angle. Seller's brain. Builder's hands. Both, not one.
-          </p>
-
-          <div class="about-stats">
-            <div class="about-stat">
-              <div class="about-stat-num">36%</div>
-              <div class="about-stat-label">Share of total company revenue personally generated</div>
-            </div>
-            <div class="about-stat">
-              <div class="about-stat-num">80%</div>
-              <div class="about-stat-label">New accounts acquired in 2025</div>
-            </div>
-            <div class="about-stat">
-              <div class="about-stat-num">77%</div>
-              <div class="about-stat-label">Year-on-year growth driven</div>
-            </div>
-          </div>
-
-          <p class="about-verticals">
-            <strong>Range is the edge.</strong> I've carried quota across 8+ verticals, finance, fintech, cybersecurity, edtech, brand &amp; communications, marketing, PR, and insurance, so I learn how a new buyer thinks fast, then build the GTM motion that wins them.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CTA
-       ============================================================ -->
-  <section class="section section--navy cta-section">
-    <div class="container">
-      <div class="reveal-up">
-        <div class="available-signal">
-          <span class="dot"></span>
-          <span>Open to Full-Time Roles</span>
-        </div>
-        <h2>If your GTM works because you're in the room, let's talk.</h2>
-        <p>
-          I help founders and revenue teams turn the deals only the founder can close into a system the whole team can run.
-        </p>
-        <a href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener" class="btn-primary">
-          Let's Talk →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/johnson-taiwo/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:taiwojohnsonakinkunmi@gmail.com">Email</a>
-        <a href="https://github.com/johnson-taiwo" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="footer-copy">© 2026 Johnson Taiwo. Built with Claude Code.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  /* ---------- contact popover: copy the address or go to LinkedIn; mailto stays as a fallback ---------- */
+  const pop = document.getElementById('cpop'), popH = document.getElementById('cpop-h'), copyBtn = document.getElementById('cpop-copy'),
+        app = document.getElementById('cpop-app'), status = document.getElementById('cpop-status'), EMAIL = 'taiwojohnsonakinkunmi@gmail.com';
+  let opener = null, resetT;
+  function place(t) {
+    const anchor = t.querySelector('.pill') || t, r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    let left = clamp(r.left, 12, innerWidth - w - 12);
+    let top = r.bottom + 10;
+    if (top + h > innerHeight - 12 && r.top - h - 10 > 12) top = r.top - h - 10;
+    pop.style.left = (left + scrollX) + 'px'; pop.style.top = (top + scrollY) + 'px';
+  }
+  function openPop(t) {
+    if (opener && opener !== t) closePop(false);
+    opener = t; t.setAttribute('aria-expanded', 'true');
+    popH.textContent = t.dataset.title || 'Email me';
+    app.href = t.getAttribute('href');
+    copyBtn.textContent = 'Copy email'; copyBtn.classList.remove('ok'); status.textContent = '';
+    pop.hidden = false; place(t); copyBtn.focus({ preventScroll: true });
+  }
+  function closePop(restore = true) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    if (opener) { opener.setAttribute('aria-expanded', 'false'); if (restore) opener.focus({ preventScroll: true }); }
+    opener = null;
+  }
+  async function copy() {
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement('textarea'); ta.value = EMAIL; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+    }
+    if (!ok) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(document.getElementById('cpop-mail')); sel.removeAllRanges(); sel.addRange(rg); }
+    copyBtn.textContent = ok ? 'Copied' : 'Press ⌘C to copy'; copyBtn.classList.toggle('ok', ok);
+    status.textContent = ok ? 'Email address copied' : 'Address selected. Press Command C or Control C to copy.';
+    clearTimeout(resetT); resetT = setTimeout(() => { copyBtn.textContent = 'Copy email'; copyBtn.classList.remove('ok'); }, 2400);
+  }
+  document.querySelectorAll('.js-contact').forEach(t => {
+    t.setAttribute('aria-haspopup', 'dialog'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', 'cpop');
+    t.addEventListener('click', e => { e.preventDefault(); opener === t ? closePop() : openPop(t); });
+  });
+  copyBtn.addEventListener('click', copy);
+  pop.querySelector('.cpop-x').addEventListener('click', () => closePop());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); closePop(); } });
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !(opener && opener.contains(e.target))) closePop(false); });
+  pop.addEventListener('focusout', e => { if (!pop.hidden && e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== opener) closePop(false); });
+  addEventListener('resize', () => { if (!pop.hidden && opener) place(opener); });
+})();
+</script>
 </body>
 </html>
