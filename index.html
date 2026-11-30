@@ -148,12 +148,12 @@ nav.dark .cta{background:var(--white);color:var(--navy)}
 .f-growth .spec{color:var(--on-navy);font-size:11px;margin-bottom:6px}
 .g-x{font-weight:800;font-size:clamp(48px,5.4vw,84px);letter-spacing:-.05em;line-height:.95;margin-bottom:14px;transform-origin:left bottom;transition:opacity .45s,transform .6s var(--ease)}
 .g-x small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--on-navy);margin-top:6px}
-.g-bars{--bh:clamp(90px,19vh,190px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;height:calc(var(--bh) + 44px);border-bottom:1px solid var(--line-dark)}
+.g-bars{--bh:clamp(90px,19vh,190px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:calc(var(--bh) + 44px);border-bottom:1px solid var(--line-dark)}
 .g-bars li{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;--g:1}
 .g-bars i{display:block;height:calc(var(--v) * var(--g) * var(--bh));background:color-mix(in srgb,var(--white) 38%,transparent);border-radius:3px 3px 0 0}
 .g-bars li:last-child i{background:var(--white)}
 .g-num{font-weight:800;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:6px;transition:opacity .3s}
-.g-mo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:7px}
+.g-mo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:7px}
 .g-mo span{font:600 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy)}
 .js:not(.rm) .f-growth{opacity:0;transition:opacity .5s}
 .js:not(.rm) .f-growth.on{opacity:1}
@@ -386,22 +386,22 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
   <div class="stage">
     <div class="wrap f-grid">
       <div class="f-copy">
-        <p class="spec mute">Aug to Oct 2026 · 10+ client programs</p>
-        <h2 class="big" id="funnel-h">143 meetings.<br>Top to bottom.</h2>
+        <p class="spec mute">Aug to Nov 2026 · 10+ client programs</p>
+        <h2 class="big" id="funnel-h">205 meetings.<br>Top to bottom.</h2>
         <ol class="stages">
-          <li class="st"><span class="spec">01 · Sent · targeting and signals</span><b class="num" data-to="568000">568,000</b><span class="lbl">emails sent across the programs I engineer</span><span class="tr">2.2% average reply rate</span><i class="meter"></i></li>
-          <li class="st"><span class="spec">02 · Interested · engineering</span><b class="num" data-to="507">507</b><span class="lbl">interested leads</span><span class="tr">92 → 170 → 245 a month <em>· 2.7×</em></span><i class="meter"></i></li>
-          <li class="st"><span class="spec">03 · Booked · RevOps and handoff</span><b class="num" data-to="143">143</b><span class="lbl">meetings booked</span><span class="tr">40 → 44 → 59 a month</span><i class="meter"></i></li>
+          <li class="st"><span class="spec">01 · Sent · targeting and signals</span><b class="num" data-to="883000">883,000</b><span class="lbl">emails sent across the programs I engineer</span><span class="tr">2.5% average reply rate</span><i class="meter"></i></li>
+          <li class="st"><span class="spec">02 · Interested · engineering</span><b class="num" data-to="806">806</b><span class="lbl">interested leads</span><span class="tr">92 → 170 → 261 → 283 a month <em>· 3.1×</em></span><i class="meter"></i></li>
+          <li class="st"><span class="spec">03 · Booked · RevOps and handoff</span><b class="num" data-to="205">205</b><span class="lbl">meetings booked</span><span class="tr">40 → 44 → 63 → 58 a month</span><i class="meter"></i></li>
         </ol>
-        <p class="fine">Revenue Boost client outbound programs, Aug to Oct 2026.</p>
+        <p class="fine">Revenue Boost client outbound programs, Aug to Nov 2026. About $20 of data per meeting booked.</p>
       </div>
       <div class="f-viz">
         <canvas id="fcv" aria-hidden="true"></canvas>
-        <div class="f-growth" id="fgrow" role="img" aria-label="Interested leads a month grew 2.7 times: August 92, September 170, October 245">
+        <div class="f-growth" id="fgrow" role="img" aria-label="Interested leads a month grew 3.1 times: August 92, September 170, October 261, November 283">
           <p class="spec">Interested leads a month</p>
-          <p class="g-x">2.7×<small>growth in three months</small></p>
-          <ol class="g-bars"><li style="--v:.3755"><span class="g-num" data-to="92">92</span><i></i></li><li style="--v:.6939"><span class="g-num" data-to="170">170</span><i></i></li><li style="--v:1"><span class="g-num" data-to="245">245</span><i></i></li></ol>
-          <p class="g-mo"><span>Aug</span><span>Sep</span><span>Oct</span></p>
+          <p class="g-x">3.1×<small>growth in four months</small></p>
+          <ol class="g-bars"><li style="--v:.3251"><span class="g-num" data-to="92">92</span><i></i></li><li style="--v:.6007"><span class="g-num" data-to="170">170</span><i></i></li><li style="--v:.9223"><span class="g-num" data-to="261">261</span><i></i></li><li style="--v:1"><span class="g-num" data-to="283">283</span><i></i></li></ol>
+          <p class="g-mo"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></p>
         </div>
         <svg class="f-static" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"><path d="M28 40 H672 L462 290 V500 L392 660 H308 L238 500 V290 Z" style="fill:color-mix(in srgb,var(--white) 8%,transparent);stroke:color-mix(in srgb,var(--white) 30%,transparent)"/></svg>
       </div>
@@ -438,11 +438,11 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
         <p class="b-txt">Targeting and signals, data and enrichment, outbound across email, LinkedIn and AI voice, the automations between them, and the landing pages buyers arrive on.</p>
         <p class="spec b-proof-l">GTM engineer stats · Revenue Boost client programs</p>
         <dl class="b-stats">
-          <div><dt>143</dt><dd>meetings booked, Aug to Oct 2026</dd></div>
-          <div><dt>2.7×</dt><dd>interested leads a month (92 → 245)</dd></div>
+          <div><dt>205</dt><dd>meetings booked, Aug to Nov 2026</dd></div>
+          <div><dt>~$20</dt><dd>of data per meeting booked</dd></div>
           <div><dt>10+</dt><dd>B2B client programs engineered</dd></div>
         </dl>
-        <p class="fine">Meetings a month up from 40 to 59. Plus an AI voice agent that dials, gets through and asks for the meeting.</p>
+        <p class="fine">Interested leads a month up 3.1× (92 → 283). Best program: 1 meeting per 359 people contacted. Plus an AI voice agent that dials, gets through and asks for the meeting.</p>
       </li>
       <li class="rv">
         <p class="b-n"><span class="b-i">03</span>Run</p>
@@ -477,18 +477,18 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
         <article class="card feat">
           <a class="card-main js-contact" href="mailto:taiwojohnsonakinkunmi@gmail.com?subject=Walkthrough%3A%20Outbound%20for%2010%2B%20B2B%20clients" data-title="Ask for a walkthrough: Outbound for 10+ B2B clients">
             <div class="thumb">
-              <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a funnel from 568,000 emails sent at a 2.2% reply rate to 507 interested leads to 143 meetings booked" font-family="Inter Tight, system-ui, sans-serif">
+              <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a funnel from 883,000 emails sent at a 2.5% reply rate to 806 interested leads to 205 meetings booked" font-family="Inter Tight, system-ui, sans-serif">
                 <rect width="640" height="400" style="fill:var(--navy-deep)"/>
                 <path d="M40 84 H400 L350 160 H90 Z" style="fill:color-mix(in srgb,var(--white) 14%,transparent)"/>
                 <path d="M100 172 H340 L290 248 H150 Z" style="fill:color-mix(in srgb,var(--white) 32%,transparent)"/>
                 <path d="M160 260 H280 L250 336 H190 Z" style="fill:var(--accent)"/>
                 <g style="fill:var(--white)">
-                  <text x="440" y="122" font-size="30" font-weight="800" letter-spacing="-1">568,000</text><text x="440" y="144" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">EMAILS SENT</text>
-                  <text x="440" y="210" font-size="30" font-weight="800" letter-spacing="-1">507</text><text x="440" y="232" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">INTERESTED LEADS</text>
-                  <text x="440" y="298" font-size="38" font-weight="800" letter-spacing="-1.5" style="fill:var(--accent)">143</text><text x="440" y="320" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS BOOKED</text>
+                  <text x="440" y="122" font-size="30" font-weight="800" letter-spacing="-1">883,000</text><text x="440" y="144" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">EMAILS SENT</text>
+                  <text x="440" y="210" font-size="30" font-weight="800" letter-spacing="-1">806</text><text x="440" y="232" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">INTERESTED LEADS</text>
+                  <text x="440" y="298" font-size="38" font-weight="800" letter-spacing="-1.5" style="fill:var(--accent)">205</text><text x="440" y="320" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS BOOKED</text>
                 </g>
                 <g stroke-dasharray="3 4" style="stroke:color-mix(in srgb,var(--white) 25%,transparent)"><path d="M404 114 H432"/><path d="M344 202 H432"/><path d="M284 290 H432"/></g>
-                <text x="40" y="374" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS A MONTH: 40 → 44 → 59</text>
+                <text x="40" y="374" font-size="13" letter-spacing="1.5" style="fill:var(--on-navy)">MEETINGS A MONTH: 40 → 44 → 63 → 58</text>
               </svg>
               <span class="badge status">Case study in progress</span>
             </div>
@@ -496,8 +496,8 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
               <p class="kinds"><span class="kind">Build</span><span class="kind run">Run · RevOps</span></p>
               <p class="spec">Targeting · Signals · Systems · QA</p>
               <h3>Outbound for 10+ B2B clients</h3>
-              <p class="pr">Campaign decisions that need a system to run on <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>143 meetings and 507 interested leads in three months, across the client programs I engineer.</strong></p>
-              <p class="key"><b class="o">143</b><span>meetings booked, Aug to Oct 2026</span></p>
+              <p class="pr">Campaign decisions that need a system to run on <span aria-hidden="true">→</span><span class="sr">, result:</span> <strong>205 meetings and 806 interested leads in four months, across the client programs I engineer. Best program: 1 meeting per 359 people contacted.</strong></p>
+              <p class="key"><b class="o">205</b><span>meetings booked, Aug to Nov 2026</span></p>
               <span class="pill">Ask me for a walkthrough <i aria-hidden="true">→</i></span>
               <span class="nojs-mail">Email: taiwojohnsonakinkunmi@gmail.com</span>
             </div>
@@ -712,7 +712,7 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
         <ul>
           <li>Engineer and run the systems behind outbound programs for 10+ B2B clients: data and enrichment, signal-based targeting, verification and mail-provider routing, campaign builds, QA and spend control.</li>
           <li>Work with the strategy team to turn ICP and campaign decisions into running programs.</li>
-          <li>143 meetings booked and 507 interested leads across the client programs I engineer in the first three months; meetings per month up from 40 to 59.</li>
+          <li>205 meetings booked and 806 interested leads across the client programs I engineer in the first four months, at about $20 of data per meeting; the best account-based program booked 1 meeting per 359 people contacted.</li>
           <li>Designed signal-based targeting systems from scratch: new commercial building permits, storm events, court filings, event attendees.</li>
           <li><b>RevOps:</b> built the operating system the agency's builds run on: a pre-send QA gate, mail-provider routing, credit-spend controls, a per-client cost report for leadership and weekly build runbooks.</li>
         </ul>
@@ -848,8 +848,8 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
       ctx.fillStyle = `rgb(${C.on})`; ctx.font = '600 11px "Inter Tight", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(label, cx + w + 28, y + 4); ctx.globalAlpha = 1; };
     ctx.font = '600 11px "Inter Tight", sans-serif'; ctx.fillStyle = `rgb(${C.on})`; ctx.textAlign = 'center';
     ctx.fillText('SENT', cx, yT() - 12);
-    gate(G1, st.a1, W < 500 ? '507' : 'INTERESTED · 507');
-    gate(G2, st.a2, W < 500 ? '143' : 'MEETINGS · 143');
+    gate(G1, st.a1, W < 500 ? '806' : 'INTERESTED · 806');
+    gate(G2, st.a2, W < 500 ? '205' : 'MEETINGS · 205');
     for (const q of P) {
       if (q.t < 0) continue;
       const t = Math.min(q.t, 1.02), y = yAt(t), x = cx + q.u * hw(t) * .97 + Math.sin(time * .0015 + q.ph) * 1.5 + q.dx;
@@ -879,7 +879,7 @@ html:not(.js) .nojs-mail{display:block;margin-top:14px;font-size:15px;font-weigh
     const f = [ease(clamp(p / .24, 0, 1)), ease(clamp((p - .26) / .2, 0, 1)), ease(clamp((p - .5) / .18, 0, 1))];
     nums.forEach((n, i) => { n.textContent = fmt(f[i] * +n.dataset.to); stages[i].classList.toggle('on', f[i] > 0 || i === 0); stages[i].style.setProperty('--m', f[i]); });
     if (note) note.classList.toggle('on', p > .74);
-    const gb = [ease(clamp((p - .30) / .1, 0, 1)), ease(clamp((p - .38) / .1, 0, 1)), ease(clamp((p - .46) / .1, 0, 1))];
+    const gb = bars.map((_, i) => ease(clamp((p - .30 - i * .16 / Math.max(1, bars.length - 1)) / .1, 0, 1)));
     grow.classList.toggle('on', p > .27);
     bars.forEach((b, i) => { b.style.setProperty('--g', gb[i]); gnum[i].textContent = fmt(gb[i] * +gnum[i].dataset.to); gnum[i].style.opacity = gb[i] > 0 ? 1 : 0; });
     gx.classList.toggle('on', p > .56);
